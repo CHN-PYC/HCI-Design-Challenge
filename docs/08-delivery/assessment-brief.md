@@ -1,15 +1,17 @@
 # Design Challenge 考核要求整理
 
+> 海报尺寸来源冲突：较早的 [Schedule of support](https://canvas.bham.ac.uk/courses/90239/pages/design-challenge-schedule-of-support/) 写 A1，[具体作业提交页](https://canvas.bham.ac.uk/courses/90239/assignments/633301) 写 A3。项目方已在 [PR #4 评论](https://github.com/SurpassHR/HCI-Design-Challenge/pull/4#issuecomment-7256536549) 确认以具体作业提交页为准，因此本整理及本次海报交付采用 A3。Canvas 页面需课程账号访问；此处记录项目方提供的链接与结论。
+
 > 依据四份 Canvas 页面整理（Assessment information / Schedule of support / Guidance for the larger slide deck / One Specific Design Challenge），最后更新 2026-10-25/26。
 > 本文是**要求摘要**；带「建议」的条目是我们的行动提醒，不是原文规定。
 
 ## 1. 一句话总览
 
-小组项目，用**以用户为中心的设计（UCD）流程**做出一个**高保真（hi-fi）原型**，并用一套 50–120 页的幻灯片讲清「设计如何一步步演化」。最终交付三样东西：主幻灯片、viva 用短幻灯片、A1 海报；第 11 周参加 poster session 和 viva。
+小组项目，用**以用户为中心的设计（UCD）流程**做出一个**高保真（hi-fi）原型**，并用一套 50–120 页的幻灯片讲清「设计如何一步步演化」。最终交付三样东西：主幻灯片、viva 用短幻灯片、A3 海报；第 11 周参加 poster session 和 viva。
 
 | 交付物 | 要求 | 截止 |
 | --- | --- | --- |
-| A1 Poster | 概括问题、设计演化与最终设计，供其他组点评 | **12 月 2 日（周三）12:00**，Week 10 |
+| A3 Poster | 概括问题、设计演化与最终设计，供其他组点评 | **12 月 2 日（周三）12:00**，Week 10 |
 | 主 Slide deck | 50–120 页；建议每周累积 10–15 页，最终约 90–120 页 | **12 月 4 日（周五）17:00**，Week 10 |
 | Viva deck | 最多 12 页，覆盖指定 8 个主题 | 同上，12 月 4 日 17:00 |
 | Poster session | 展示海报，互评 | Week 11 |
@@ -113,7 +115,7 @@
 | 7 | Ideation、lo-fi 草图 | 继续头脑风暴/构思；草图；lo-fi 原型；用户反馈与改进 |
 | 8 | 考虑替代方案、概念实现细节 | 用户反馈与原型改进 |
 | 9 | 进一步细化、hi-fi 原型、exemplar system | 技术架构与实现；开始海报设计 |
-| 10 | 最终系统细化；用户评估 | 完成 A1 海报；检查整套 deck 覆盖度；提交 |
+| 10 | 最终系统细化；用户评估 | 完成 A3 海报；检查整套 deck 覆盖度；提交 |
 | 11 | Poster session，互评 | Viva |
 
 时间表可自行调整。每周课是获取指导、挑战、支持与形成性反馈的机会——**需要主动去要**。
@@ -126,7 +128,7 @@
 - [ ] 每个阶段都有原始证据（问卷、访谈摘录、草图、测试记录），并回答四问。
 - [ ] 评估不是「朋友试了一下」，而是有任务、指标、参与者与结论。
 - [ ] 主 deck 页数在 50–120；viva deck ≤12 且覆盖 8 个主题。
-- [ ] 海报在 12 月 2 日 12:00 前完成并打印为 A1。
+- [ ] 海报在 12 月 2 日 12:00 前完成并打印为 A3。
 - [ ] 12 月 4 日 17:00 前提交两套 deck。
 - [ ] 每位成员都能独立讲清全过程与自己的贡献（viva 防「只用 LLM 不懂细节」）。
 - [ ] 若使用 GenAI 生成原型/代码，deck 中说明用途、迭代与人工修正过程。
