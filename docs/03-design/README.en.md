@@ -24,6 +24,7 @@ The 2026-11-25 eight-screen Figma design is archived (16 frames including defaul
 - [Figma prototype fidelity audit](figma-implementation-audit.en.md)
 - Design link and version: [`../../design/figma/README.en.md`](../../design/figma/README.en.md)
 - Exports and review screenshots: [`../../design/exports/README.en.md`](../../design/exports/README.en.md)
+- [HCI Design Principles and Implementation Mapping](hci-design-principles.en.md)
 
 ## Pre-review and pre-delivery checklist
 
