@@ -22,11 +22,14 @@
 | 用户研究问卷 | [`docs/02-research/questionnaire/questionnaire-v3-participant.md`](docs/02-research/questionnaire/questionnaire-v3-participant.md)（V3 为当前第三版；预测试待完成） |
 | 问卷结果 | [V3 模拟回答归档](data/processed/questionnaire-v3/README.md)（100 条 AI 生成数据，非真实样本） |
 | 菜谱数据 | [TheMealDB Mock 菜谱目录](data/processed/recipe-catalog/README.md)（91 道，供 F02 搜索） |
-| v1.1 变更报告 | [对比 v1.0](docs/08-delivery/v1.1-change-report.md)（dev 分支待 PR） |
+| v1.1 变更报告 | [对比 v1.0](docs/08-delivery/v1.1-change-report.md)（已并入 `main`） |
 | 系统设计 | [`docs/04-engineering/system-design.md`](docs/04-engineering/system-design.md) |
 | 模块设计 | [`docs/04-engineering/module-design.md`](docs/04-engineering/module-design.md) |
 | English design docs | [`System Design`](docs/04-engineering/system-design.en.md) · [`Module Design`](docs/04-engineering/module-design.en.md) |
 | ATDD 原型脚手架 | [`docs/04-engineering/atdd.md`](docs/04-engineering/atdd.md) · [`src/README.md`](src/README.md) |
+| 原型版本 | 1.2.0（`package.json`）；v1.1 变更报告已并入 `main` |
+| 路线图 | [`ROADMAP.md`](ROADMAP.md)（R0–R5 阶段、M0–M6 里程碑与阻塞项） |
+| 归档规范 | [`AGENTS.md`](AGENTS.md)（归档位置、命名、校验与检查清单） |
 
 ## 已经形成的方向性结论
 
@@ -41,6 +44,8 @@
 ```text
 .
 ├── README.md                          # 项目总览与导航
+├── AGENTS.md                          # 归档位置与命名规范（必读）
+├── ROADMAP.md                         # 阶段、里程碑与阻塞项
 ├── docs/
 │   ├── 00-source/                     # Google Doc 快照、来源说明与原始截图
 │   ├── 01-project-definition/         # 问题背景、选题、目标用户、技术可行性
@@ -84,6 +89,23 @@ npm run build
 - 推送到 `main` 后，`.github/workflows/pages.yml` 会自动构建并部署。
 - Pages 构建使用 `VITE_BASE=/HCI-Design-Challenge/`，并生成 SPA 路由回退页 `404.html`。
 
+## 当前存在的问题
+
+以下问题按影响排序，均可从仓库现状核实；标注「已修正」的条目已在本次提交中处理。
+
+| 编号 | 问题 | 证据 | 影响 |
+| --- | --- | --- | --- |
+| Q-01 | 产品名未统一 | 问卷与模拟数据用 Nourish，Figma、代码与包名用 NutriPal | 归档目录、报告与界面文案不一致；改名会波及文件名、链接与校验和 |
+| Q-02 | 真实用户证据缺失 | V3 认知预测试未开始（R-10）；`data/processed/questionnaire-v3/` 的 100 条为 AI 生成 | 首轮功能仍无研究依据，范围无法锁定（R-09） |
+| Q-03 | 竞品分析未人工核实 | `competitor-matrix.csv` 无逐条可核实来源；R-06/R-07 仍为「要求已记录」 | 不能作为功能取舍的证据 |
+| Q-04 | 归档命名三套风格并存 | v1/v2 用 `F01-preferences.png`；v3 用 Figma 原生名（含空格与 `·`）；`F07l-no-suitable-swaps.png` 又是第三种；`design/exports/README.md` 建议的 `页面名_状态_YYYY-MM-DD.png` 从未使用 | 引用需 URL 编码，报告与脚本链接易断 |
+| Q-05 | 部分归档未进索引 | `artifacts/`（3 个文件）与 `data/public-research-workbooks/`（3 个 xlsx）在 README 与 docs 索引中均无引用；后者 README 只有文件名清单 | 材料不可发现，来源无法追溯 |
+| Q-06 | 归档缺元数据与校验 | `data/processed/competitor-reviews/` 仅 9.5 MB Kaggle CSV，无 README 与 checksums，且未登记在 `data/processed/README.md`；`design/exports/2026-11-24-nutripal/` 无 `checksums.sha256`；`data/processed/recipe-catalog/` 只有 README | 无法验证完整性，也无法说明数据来源与许可 |
+| Q-07 | 双语覆盖不完整 | 18 个 `.en.md` 集中在 `docs/03-design/`、`docs/04-engineering/`、`design/` 与 v1.1 报告；01/02/05/06/07/08 无英文版 | `docs/README.md` 的「均提供中英」只对设计/工程目录成立 |
+| Q-08 | 评估闭环未建立 | `docs/07-evaluation/` 只有占位说明；D-05 走查与 D-13 HCI 映射未开始 | 原型无法进入用户测试，Roadmap 的迭代步骤无法启动 |
+| Q-09 | 无后端实现 | 数据层为 `src/data/profile-repository.ts` 本机 Mock，`/api/v1` 仅存在于设计文档 | 演示可运行，但不支持真实账户、跨设备与数据合规 |
+| Q-10 | 文档状态与 git 实际不一致（已修正） | 原写 v1.1 报告「dev 分支待 PR」，实际已并入 `main` | 误导后续判断，其余状态描述需按同一标准复核 |
+
 ## 当前待办与决策门槛
 
 1. 完成 V3 的 3–5 人认知预测试，并确定样本与招募安排。
@@ -92,11 +114,13 @@ npm run build
 4. 评审现有可点击流，补充缺失的演示态，并安排用户原型测试。
 5. 评审系统设计和模块设计，确认设计缺口与首版 Mock 范围后再进入代码实现。
 
-可执行任务、负责人和原文依据统一记录在 [`docs/05-team/task-board.md`](docs/05-team/task-board.md)。
+可执行任务、负责人和原文依据统一记录在 [`docs/05-team/task-board.md`](docs/05-team/task-board.md)；阶段划分、里程碑与阻塞项见 [`ROADMAP.md`](ROADMAP.md)。
 
 ## 文档约定
 
 - **来源优先**：`docs/00-source/` 保存只读快照；其他文档是整理稿，不应覆盖原始记录。
 - **区分事实与假设**：未在源文档出现的日期、负责人、决策和完成状态不补写；内容用 `待确认`、`待开始` 明确标记。
 - **状态含义**：`已决策` 表示小组已明确选择；`已成稿` 表示正文已记录；`要求已记录` 表示只记录了要求或任务；`待确认` 表示无法从源文档确认完成情况。
+- **归档规范**：新增、移动或归档任何文件前先读 [`AGENTS.md`](AGENTS.md)；设计归档、问卷版本与数据归档的命名和位置以该文件为准，不再另立规则。
 - **隐私**：参与者可识别信息不得进入 Git；原始数据放在 `data/raw/`，该目录默认被忽略。
+- **PR 规范**：所有改动走分支 + PR；PR 必填内容、描述写法与评审回复规则见 [`AGENTS.md`](AGENTS.md) 第 10 节，模板为 [`.github/pull_request_template.md`](.github/pull_request_template.md)。

@@ -2,13 +2,13 @@
 
 **Language: [中文](README.md) | English**
 
-Store stable exports for reviews and reports, for example:
+Store stable exports for reviews and reports. Each archive is its own dated directory; never overwrite an older archive:
 
-- `v01/`: first team review
-- `v02/`: user-testing version
-- `final/`: final submission screenshots or screen recording
+```text
+design/exports/<YYYY-MM-DD>-<product>-v<N>/
+```
 
-Naming recommendation: `screen-name_state_YYYY-MM-DD.png`, so report links do not point to a Figma page that may change.
+Required files (`README.md`, `README.en.md`, `screens/`, gallery images, `frames.json`, `checksums.sha256`, `.gitattributes`) and screen naming (`F<NN>[<letter>]-<kebab-description>[-large-text].png`) are defined in [`AGENTS.md`](../../AGENTS.md), section 3. The old `v01/`, `v02/`, `final/` and `screen-name_state_YYYY-MM-DD.png` suggestions are retired.
 
 ## Archived
 

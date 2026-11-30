@@ -2,13 +2,13 @@
 
 **语言：[中文](README.md) | [English](README.en.md)**
 
-用于保存评审和报告的稳定导出件，例如：
+用于保存评审和报告的稳定导出件。每个归档是独立日期目录，不覆盖旧归档：
 
-- `v01/`：首次团队评审
-- `v02/`：用户测试版本
-- `final/`：最终提交截图或录屏
+```text
+design/exports/<YYYY-MM-DD>-<product>-v<N>/
+```
 
-命名建议：`页面名_状态_YYYY-MM-DD.png`，确保报告引用时不会指向会变化的 Figma 页面。
+必备文件（`README.md`、`README.en.md`、`screens/`、总览图、`frames.json`、`checksums.sha256`、`.gitattributes`）与截图命名（`F<NN>[<letter>]-<kebab-描述>[-large-text].png`）见 [`AGENTS.md`](../../AGENTS.md) 第 3 节；`v01/`、`v02/`、`final/` 与 `页面名_状态_YYYY-MM-DD.png` 等旧建议已废弃，不再使用。
 
 ## 已归档
 

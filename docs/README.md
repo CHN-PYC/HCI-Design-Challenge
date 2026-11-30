@@ -23,7 +23,7 @@
 ## 建议阅读顺序
 
 1. [`../README.md`](../README.md)：项目快照与当前状态。
-2. [`05-team/task-board.md`](05-team/task-board.md)：已完成、待确认和待开始的任务。
+2. [`05-team/task-board.md`](05-team/task-board.md)：已完成、待确认和待开始的任务；阶段与门槛见 [`../ROADMAP.md`](../ROADMAP.md)。
 3. [`01-project-definition/README.md`](01-project-definition/README.md)：已经形成的项目方向。
 4. [`06-meetings/README.md`](06-meetings/README.md)：三次会议的原始脉络。
 5. [`02-research/README.md`](02-research/README.md) 与 [`03-design/README.md`](03-design/README.md)：待验证的研究与设计工作。
