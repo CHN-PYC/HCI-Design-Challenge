@@ -24,6 +24,7 @@
 - [Figma 原型实现一致性审计](figma-implementation-audit.md)
 - 设计链接与版本：[`../../design/figma/README.md`](../../design/figma/README.md)
 - 导出与评审截图：[`../../design/exports/README.md`](../../design/exports/README.md)
+- [HCI 设计原则与实现映射](hci-design-principles.md)
 
 ## 设计评审与交付前检查
 
