@@ -49,7 +49,7 @@ Evidence: [Design decisions](design-decisions.md) D-06 and D-07, [Module design]
 
 ### 2.5 Prototyping
 
-**Status: Implemented (Figma and React prototypes); real underlying services: Partial; user testing: Not tested.**
+**Status: Implemented (Figma and React prototypes); real underlying services: Not implemented (Mock only); user testing: Not tested.**
 
 Figma is used to explore screen layouts, interaction states and visual specifications. The React/Vite/TypeScript prototype demonstrates clickable flows, state changes and mock data. These prototypes serve different purposes: static designs cannot substitute for evidence of working interactions. The current prototype does not require real GPS, weather, push notifications, camera recognition or a complete backend.
 
