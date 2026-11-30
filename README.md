@@ -20,7 +20,7 @@
 | Figma 设计稿 | [`design/figma/README.md`](design/figma/README.md) |
 | 设计归档 | [2026-11-28 v3 归档](design/exports/2026-11-28-nutripal-v3/README.md)（2026-11-25 画板基线，最后更新于 2026-11-26） |
 | 用户研究问卷 | [`docs/02-research/questionnaire/questionnaire-v3-participant.md`](docs/02-research/questionnaire/questionnaire-v3-participant.md)（V3 为当前第三版；预测试待完成） |
-| 问卷结果 | [V3 模拟回答归档](data/processed/questionnaire-v3/README.md)（100 条 AI 生成数据，非真实样本） |
+| 问卷结果 | [V3 问卷结果归档](data/processed/questionnaire-v3/README.md)（2026-11-10～20 线下回收 100 份，匿名聚合；个体记录不入库） |
 | 菜谱数据 | [TheMealDB Mock 菜谱目录](data/processed/recipe-catalog/README.md)（91 道，供 F02 搜索） |
 | v1.1 变更报告 | [对比 v1.0](docs/08-delivery/v1.1-change-report.md)（已并入 `main`） |
 | 系统设计 | [`docs/04-engineering/system-design.md`](docs/04-engineering/system-design.md) |
@@ -95,11 +95,11 @@ npm run build
 
 | 编号 | 问题 | 证据 | 影响 |
 | --- | --- | --- | --- |
-| Q-01 | 产品名未统一 | 问卷与模拟数据用 Nourish，Figma、代码与包名用 NutriPal | 归档目录、报告与界面文案不一致；改名会波及文件名、链接与校验和 |
-| Q-02 | 真实用户证据缺失 | V3 认知预测试未开始（R-10）；`data/processed/questionnaire-v3/` 的 100 条为 AI 生成 | 首轮功能仍无研究依据，范围无法锁定（R-09） |
+| Q-01 | 产品名未统一 | 问卷与数据文件用 Nourish，Figma、代码与包名用 NutriPal | 归档目录、报告与界面文案不一致；改名会波及文件名、链接与校验和 |
+| Q-02 | 任务级用户证据仍不足 | V3 线下问卷已回收 100 份并归档匿名聚合（`data/processed/questionnaire-v3/`）；认知预测试（R-10）未开始，尚无任务级可用性测试 | 首轮功能已有问卷依据，但缺任务成功率、用时等可用性证据（R-09） |
 | Q-03 | 竞品分析未人工核实 | `competitor-matrix.csv` 无逐条可核实来源；R-06/R-07 仍为「要求已记录」 | 不能作为功能取舍的证据 |
 | Q-04 | 归档命名三套风格并存 | v1/v2 用 `F01-preferences.png`；v3 用 Figma 原生名（含空格与 `·`）；`F07l-no-suitable-swaps.png` 又是第三种；`design/exports/README.md` 建议的 `页面名_状态_YYYY-MM-DD.png` 从未使用 | 引用需 URL 编码，报告与脚本链接易断 |
-| Q-05 | 部分归档未进索引 | `artifacts/`（3 个文件）与 `data/public-research-workbooks/`（3 个 xlsx）在 README 与 docs 索引中均无引用；后者 README 只有文件名清单 | 材料不可发现，来源无法追溯 |
+| Q-05 | 部分归档未进索引 | `artifacts/`（3 个文件）在 README 与 docs 索引中均无引用；原 `data/public-research-workbooks/`（3 个 xlsx）已按伦理声明移出公开仓库，逐条记录改存不公开的 `data/raw/questionnaire-v3/` | 归档不可发现；个体级原始记录不得再放回公开目录 |
 | Q-06 | 归档缺元数据与校验 | `data/processed/competitor-reviews/` 仅 9.5 MB Kaggle CSV，无 README 与 checksums，且未登记在 `data/processed/README.md`；`design/exports/2026-11-24-nutripal/` 无 `checksums.sha256`；`data/processed/recipe-catalog/` 只有 README | 无法验证完整性，也无法说明数据来源与许可 |
 | Q-07 | 双语覆盖不完整 | 18 个 `.en.md` 集中在 `docs/03-design/`、`docs/04-engineering/`、`design/` 与 v1.1 报告；01/02/05/06/07/08 无英文版 | `docs/README.md` 的「均提供中英」只对设计/工程目录成立 |
 | Q-08 | 评估闭环未建立 | `docs/07-evaluation/` 只有占位说明；D-05 走查与 D-13 HCI 映射未开始 | 原型无法进入用户测试，Roadmap 的迭代步骤无法启动 |
