@@ -6,10 +6,10 @@
 
 | Name | Link | Version/date | Status |
 | --- | --- | --- | --- |
-| NutriPal – Healthy Eating App (Copy) | <https://www.figma.com/design/QHOOV8NcB4Ev499ycoRtZq/> | 2026-11-25 | **Current visual baseline**; archived |
+| NutriPal – Healthy Eating App (Copy) | <https://www.figma.com/design/QHOOV8NcB4Ev499ycoRtZq/> | 2026-11-25 (last updated: 2026-11-26) | **Current visual baseline**; [v3 archive](../exports/2026-11-28-nutripal-v3/README.en.md) |
 | NutriPal – Healthy Eating App | <https://www.figma.com/design/FzzqscVPbxGe2X56MfWBEW/NutriPal-%E2%80%93-Healthy-Eating-App?timeline=keyframe&node-id=0-1&p=f&t=6hx1mpAIOP6H6Jma-0> | 2026-11-24 | Archived; view-only access |
 
-## Current baseline (2026-11-25)
+## Current baseline (canvas date: 2026-11-25; last updated: 2026-11-26)
 
 - Figma file key: QHOOV8NcB4Ev499ycoRtZq
 - File: NutriPal – Healthy Eating App (Copy)
@@ -17,7 +17,7 @@
 - Artboards: iPhone 390 wide; F02 is 936 high and the rest are 844 high; 8 screens × default/large text = 16 frames
 - Screens: F01–F06, F03b and Me; every screen has a large-text variant
 - Components and tokens: 10 components, 17 variables, 2 variable collections
-- Static copy, previews and acceptance record: [2026-11-25 archive](../exports/2026-11-25-nutripal-v2/README.en.md)
+- Static copy, previews and acceptance record: [2026-11-28 v3 archive](../exports/2026-11-28-nutripal-v3/README.en.md); [2026-11-25 v2 historical archive](../exports/2026-11-25-nutripal-v2/README.en.md)
 - Implementation conventions: no Figma status bar or phone frame; F01 cuisine emoji are used exactly as supplied, and F02–F06/F03b icons are exported unchanged from Figma SVG nodes into public/figma-icons.
 - This file records the design source of truth; the app is a v1.1 React prototype, not a pixel copy of Figma.
 

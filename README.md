@@ -2,7 +2,7 @@
 
 本仓库基于小组截至 **2026-11-24** 的 [Google Doc 源文档](https://docs.google.com/document/d/1saT3KarlYWZEsDZ_4e_jiKFE5pDmFoJ5wQ47QorzcoU/edit?tab=t.0) 初始化，用于集中管理问题探索、用户研究、原型设计与后续开发资料。
 
-> 当前源文档记录到 **Stage 0 – Problem Exploration**，并已补入第三次会议纪要。2026-11-25 Figma v2 的 8 屏核心设计、F07a–l 菜谱详情/替换流、系统/模块设计基线、V0–V3 问卷和 NutriPal React 原型均已归档；最终功能范围、真实后端与品牌资产仍未确定。
+> 当前源文档记录到 **Stage 0 – Problem Exploration**，并已补入第三次会议纪要。2026-11-25 Figma v3 设计基线（最后更新于 2026-11-26）及其 2026-11-28 归档、系统/模块设计基线、V0–V3 问卷和 NutriPal React 原型均已归档；最终功能范围、真实后端与品牌资产仍未确定。
 
 ## 项目快照
 
@@ -18,7 +18,7 @@
 | 技术栈 | 前端 React 19 + Vite 8 + TypeScript 5.9 已落地；后端与数据库待定 |
 | 源文档快照 | [`docs/00-source/google-doc-snapshot-2026-11-24-v2.md`](docs/00-source/google-doc-snapshot-2026-11-24-v2.md) |
 | Figma 设计稿 | [`design/figma/README.md`](design/figma/README.md) |
-| 设计归档 | [2026-11-25 v2 归档](design/exports/2026-11-25-nutripal-v2/README.md)（当前视觉基线） |
+| 设计归档 | [2026-11-28 v3 归档](design/exports/2026-11-28-nutripal-v3/README.md)（2026-11-25 画板基线，最后更新于 2026-11-26） |
 | 用户研究问卷 | [`docs/02-research/questionnaire/questionnaire-v3-participant.md`](docs/02-research/questionnaire/questionnaire-v3-participant.md)（V3 为当前第三版；预测试待完成） |
 | 问卷结果 | [V3 模拟回答归档](data/processed/questionnaire-v3/README.md)（100 条 AI 生成数据，非真实样本） |
 | 菜谱数据 | [TheMealDB Mock 菜谱目录](data/processed/recipe-catalog/README.md)（91 道，供 F02 搜索） |
