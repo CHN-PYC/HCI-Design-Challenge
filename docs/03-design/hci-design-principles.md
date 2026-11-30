@@ -49,7 +49,7 @@
 
 ### 2.5 Prototyping（原型设计）
 
-**状态：已实现（Implemented）（Figma 与 React 原型）；真实底层服务：部分实现（Partial）；用户测试：未验证（Not tested）。**
+**状态：已实现（Implemented）（Figma 与 React 原型）；真实底层服务：未实现（Not implemented — Mock only）；用户测试：未验证（Not tested）。**
 
 Figma 用于探索页面布局、交互状态和视觉规范；React/Vite/TypeScript 原型用于展示可点击流程、状态变化及 Mock 数据。两者的用途不同，不能以静态设计稿代替实际交互证据。当前原型不要求真实 GPS、天气、推送、相机识别或完整后端。
 
