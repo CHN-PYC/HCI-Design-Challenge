@@ -27,3 +27,12 @@
 - 选题比较：`../01-project-definition/topic-selection-and-qoc.md`
 - 会议记录：`../06-meetings/`
 - 源文档截图：`../00-source/images/`
+
+## NutriPal 最终海报
+
+- 文件：[NutriPal-poster.pdf](NutriPal-poster.pdf)
+- 来源：项目成员于 2026-11-29 提供的最终海报 PDF；替换了此前 PR 中的 A3 海报版本。
+- 页面：单页 A3，PDF 页面尺寸 841.92 × 1191.12 pt；以[具体 Canvas 作业提交页](https://canvas.bham.ac.uk/courses/90239/assignments/633301) 的 A3 要求为准；较早的 [Schedule of support](https://canvas.bham.ac.uk/courses/90239/pages/design-challenge-schedule-of-support/) 写 A1，项目方已在 [PR #4](https://github.com/SurpassHR/HCI-Design-Challenge/pull/4#issuecomment-7256536549) 确认优先采用作业提交页。
+- 内容：原先的 “Survey · n = 100” 标记和问卷百分比已移除；原型界面截图中仍含示例界面数值。
+- SHA-256：`4b782cc425ff3fed34493fcf1d9cacc3b5133436f06491a78fd788cbd72616e1`
+
