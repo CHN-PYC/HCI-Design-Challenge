@@ -5,6 +5,13 @@
     "pageId": "0:1",
     "pageName": "App Screens"
   },
+  "archiveMetadata": {
+    "designCanvasDate": "2026-11-25",
+    "archiveDate": "2026-11-28",
+    "lastDesignUpdatedDate": "2026-11-26",
+    "lastArchiveUpdatedDate": "2026-11-30",
+    "mainScreenCaptureNote": "Most main-screen captures are 490 × 944 for 390 × 844 frames (1.256× width and 1.118× height); capture bounds are not a 1:1 frame export."
+  },
   "frameSize": {
     "width": 390,
     "height": 844,
@@ -341,7 +348,12 @@
       "width": 390,
       "height": 844,
       "variant": "recipe-detail",
-      "screenshot": null
+      "screenshot": "screens/F07l-no-suitable-swaps.png",
+      "captureSize": {
+        "width": 390,
+        "height": 844
+      },
+      "captureNote": "Exported from Figma node 2113:632 at its native size on 2026-11-30."
     }
   ],
   "languageSelector": {
@@ -367,6 +379,8 @@
       "Open"
     ],
     "variantCount": 28,
-    "screenshot": null
+    "screenshot": null,
+    "archiveStatus": "out-of-scope",
+    "archiveNote": "Metadata only; no dedicated screenshot or individual variant frames are included in this archive."
   }
 }

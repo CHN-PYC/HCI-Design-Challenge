@@ -1,4 +1,4 @@
-# NutriPal Figma 设计归档 v3（2026-11-25）
+# NutriPal Figma 设计归档 v3
 
 **语言：中文 | [English](README.en.md)**
 
@@ -6,12 +6,21 @@
 
 [大字号总览](screens-gallery-large-text.png) · [F07 菜品详情与替换总览](screens-gallery-recipe-swaps.png)
 
+## 日期与范围
+
+| 日期 | 含义 |
+| --- | --- |
+| 2026-11-25 | 设计画板日期（v3 视觉基线） |
+| 2026-11-28 | 本归档日期（目录日期） |
+| 2026-11-26 | 最后设计更新日期 |
+| 2026-11-30 | 归档补录 F07l 的日期 |
+
 ## 来源
 
 - Figma：[NutriPal – Healthy Eating App (Copy)](https://www.figma.com/design/QHOOV8NcB4Ev499ycoRtZq/?node-id=0-1)
 - 文件键 `QHOOV8NcB4Ev499ycoRtZq`，页面 `App Screens`（`0:1`）
-- 归档目录沿用 2026-11-25 的命名，涵盖截至 11 月 26 日的设计更新。
 - 主界面共 8 个，每个都有默认和大字号画板。F02 为 390 × 936，其余为 390 × 844。
+- 多数主界面截图为 490 × 944，而对应画板为 390 × 844；宽度比例为 1.256×、高度比例为 1.118×，截图边界不等于画板边界，不应按 1:1 像素比较。各文件实际尺寸见 `frames.json`。
 
 ## 版本更新
 
@@ -26,10 +35,10 @@
 | `screens/` | 原始导出截图、标签和组件 |
 | `screens-gallery.png` | 8 个默认字号主界面总览 |
 | `screens-gallery-large-text.png` | 8 个大字号主界面总览 |
-| `screens-gallery-recipe-swaps.png` | 已归档的 11 个 F07 状态总览 |
+| `screens-gallery-recipe-swaps.png` | 12 个 F07 状态的 Figma 截图总览 |
 | `components-gallery.png` | Figma 组件区截图 |
 | `frames.json` | 画板 ID、尺寸、变体及截图路径 |
-| `checksums.sha256` | 截图和画板索引的 SHA-256 校验值 |
+| `checksums.sha256` | 归档文件的 SHA-256 校验值 |
 
 ## 画板索引
 
@@ -59,13 +68,13 @@
 | [2113:629](https://www.figma.com/design/QHOOV8NcB4Ev499ycoRtZq/?node-id=2113-629) | F07i · 关闭提示（520 kcal） | [PNG](screens/F07i%20%C2%B7%20Hint%20dismissed%20%C2%B7%20520.png) |
 | [2113:630](https://www.figma.com/design/QHOOV8NcB4Ev499ycoRtZq/?node-id=2113-630) | F07j · 未设置热量目标（520 kcal） | [PNG](screens/F07j%20%C2%B7%20No%20calorie%20goal%20%C2%B7%20520.png) |
 | [2113:631](https://www.figma.com/design/QHOOV8NcB4Ev499ycoRtZq/?node-id=2113-631) | F07k · 饮食偏好（520 kcal） | [PNG](screens/F07k%20%C2%B7%20Dietary%20preferences%20%C2%B7%20520.png) |
-| [2113:632](https://www.figma.com/design/QHOOV8NcB4Ev499ycoRtZq/?node-id=2113-632) | F07l · 没有合适的替换项 | — |
+| [2113:632](https://www.figma.com/design/QHOOV8NcB4Ev499ycoRtZq/?node-id=2113-632) | F07l · 没有合适的替换项 | [PNG](screens/F07l-no-suitable-swaps.png) |
 
 ## 验证
 
 | 检查项 | 结果 |
 | --- | --- |
-| 主界面截图 | 16 张齐全，导出尺寸已记录于 `frames.json` |
-| F07 状态 | Figma 共 12 个，归档含 11 张截图。F07l 在 Figma 中可查看 |
-| 语言选择器 | 已核对 Figma 中的画板和 28 个组件变体，归档缺少独立截图 |
-| 文件校验 | 见 `checksums.sha256` |
+| 主界面截图 | 16 张齐全；画板尺寸、截图尺寸和比例说明见 `frames.json` |
+| F07 状态 | 12 张 Figma 截图齐全，F07l 按画板原始尺寸 390 × 844 导出 |
+| 语言选择器 | 28 个组合仅作元数据记录；无独立截图或单个变体画板，本归档明确列为范围外 |
+| 文件校验 | 在本目录运行 `shasum -a 256 -c checksums.sha256` |

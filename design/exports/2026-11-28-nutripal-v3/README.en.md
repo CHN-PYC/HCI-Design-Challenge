@@ -1,4 +1,4 @@
-# NutriPal Figma Design Archive v3 (2026-11-25)
+# NutriPal Figma Design Archive v3
 
 **Language: [中文](README.md) | English**
 
@@ -6,12 +6,21 @@
 
 [Large-text overview](screens-gallery-large-text.png) · [F07 dish details and swaps overview](screens-gallery-recipe-swaps.png)
 
+## Dates and scope
+
+| Date | Meaning |
+| --- | --- |
+| 2026-11-25 | Design canvas date (v3 visual baseline) |
+| 2026-11-28 | Archive date (directory date) |
+| 2026-11-26 | Last design update |
+| 2026-11-30 | F07l added to the archive |
+
 ## Source
 
 - Figma: [NutriPal – Healthy Eating App (Copy)](https://www.figma.com/design/QHOOV8NcB4Ev499ycoRtZq/?node-id=0-1)
 - File key `QHOOV8NcB4Ev499ycoRtZq`, page `App Screens` (`0:1`).
-- The archive keeps its 2026-11-25 folder name and includes design updates through November 26.
 - Eight main screens have default and large-text frames. Both F02 frames are 390 × 936. The other main screens are 390 × 844.
+- Most main-screen captures are 490 × 944 for 390 × 844 frames (1.256× the width and 1.118× the height); capture bounds are not a 1:1 frame export. See `frames.json` for each file's dimensions.
 
 ## Version changes
 
@@ -26,10 +35,10 @@
 | `screens/` | Original screen, label and component exports |
 | `screens-gallery.png` | Eight default-size main screens |
 | `screens-gallery-large-text.png` | Eight large-text main screens |
-| `screens-gallery-recipe-swaps.png` | Eleven archived F07 states |
+| `screens-gallery-recipe-swaps.png` | Figma captures of all twelve F07 states |
 | `components-gallery.png` | Figma components area |
 | `frames.json` | Frame IDs, dimensions, variants and capture paths |
-| `checksums.sha256` | SHA-256 hashes for images and the frame index |
+| `checksums.sha256` | SHA-256 hashes for the archive files |
 
 ## Screen index
 
@@ -59,13 +68,13 @@
 | [2113:629](https://www.figma.com/design/QHOOV8NcB4Ev499ycoRtZq/?node-id=2113-629) | F07i · Hint dismissed · 520 | [PNG](screens/F07i%20%C2%B7%20Hint%20dismissed%20%C2%B7%20520.png) |
 | [2113:630](https://www.figma.com/design/QHOOV8NcB4Ev499ycoRtZq/?node-id=2113-630) | F07j · No calorie goal · 520 | [PNG](screens/F07j%20%C2%B7%20No%20calorie%20goal%20%C2%B7%20520.png) |
 | [2113:631](https://www.figma.com/design/QHOOV8NcB4Ev499ycoRtZq/?node-id=2113-631) | F07k · Dietary preferences · 520 | [PNG](screens/F07k%20%C2%B7%20Dietary%20preferences%20%C2%B7%20520.png) |
-| [2113:632](https://www.figma.com/design/QHOOV8NcB4Ev499ycoRtZq/?node-id=2113-632) | F07l · No suitable swaps | — |
+| [2113:632](https://www.figma.com/design/QHOOV8NcB4Ev499ycoRtZq/?node-id=2113-632) | F07l · No suitable swaps | [PNG](screens/F07l-no-suitable-swaps.png) |
 
 ## Verification
 
 | Check | Result |
 | --- | --- |
-| Main screen captures | All 16 present. Export dimensions are recorded in `frames.json` |
-| F07 states | Twelve in Figma and eleven captures archived. F07l is available in Figma |
-| Language selector | Frame and 28 component variants verified in Figma. A standalone capture is absent |
-| File integrity | See `checksums.sha256` |
+| Main screen captures | All 16 present; frame dimensions, capture dimensions and ratios are recorded in `frames.json` |
+| F07 states | All twelve Figma captures are present. F07l was exported at its native frame size of 390 × 844 |
+| Language selector | The 28 combinations are metadata only; no dedicated capture or individual variant frames are included, and this item is explicitly out of scope |
+| File integrity | Run `shasum -a 256 -c checksums.sha256` from this directory |
