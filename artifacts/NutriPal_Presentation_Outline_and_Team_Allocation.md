@@ -72,7 +72,7 @@
 27. **Trust is shaped by friction before intelligence**｜表格：Observed friction / Design implication；4 行｜Weiyue Zhang
 28. **Review evidence has clear limits**｜Reviews describe other products, not NutriPal usability.；Keyword counts include praise and criticism.；The 30-review sample supports theme discovery, not prevalence.；Student personas are design constructs informed by public comments.｜Weiyue Zhang
 29. **The questionnaire focused on decisions rather than feature polling**｜Establish context without collecting unnecessary identity data.；Describe recent food behaviour and actual difficulties.；Test notification timing, uncertainty and control preferences.；Use open text only as optional context.｜Shi Yang
-30. **Nourish V3 contains 21 questions across six modules**｜表格：Module / Question range / Purpose；6 行｜Shi Yang
+30. **NutriPal V3 contains 21 questions across six modules**｜表格：Module / Question range / Purpose；6 行｜Shi Yang
 31. **Ethics shaped what the research would collect**｜Adults only, with a clear opt-out.；No direct identifiers in repository data.；Culture is optional and never combined with small-group reporting.；Raw materials remain outside Git; only anonymised summaries are archived.｜Shi Yang
 32. **The questionnaire was revised against 12 common errors**｜表格：Issue / Change；4 行｜Shi Yang
 33. **The 100 archived responses are synthetic data**｜The workbook identifies all 100 records as AI-generated simulated responses. They test question flow, multi-select counting and export format. They do not describe real people.｜Shi Yang

@@ -280,4 +280,4 @@
 
 • 原版《健康饮食习惯与智能饮食 APP 用户需求调查问卷》，用户提供PDF，4页，Q1–Q20。\
 • 课程课件截图《Questionnaires – part 2》，Russell’s list of 12 common mistakes in questionnaires。\
-• Nourish 小组已讨论的 F01–F06 核心功能（用于设计需求映射）。
+• NutriPal 小组已讨论的 F01–F06 核心功能（用于设计需求映射）。

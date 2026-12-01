@@ -13,7 +13,7 @@
 | 预期用户 | General public |
 | 初始研究参与者 | University students |
 | 现阶段 | Stage 0；文档、ATDD 与 NutriPal 原型已完成；8 个核心页面及 F07a–l 菜谱详情流已实现，待团队走查与用户测试 |
-| 产品名称 | NutriPal（Figma 原型名）；问卷使用 Nourish，待统一 |
+| 产品名称 | NutriPal |
 | 最终功能范围 | 未确定，须由问卷、访谈及竞品分析决定；工程文档将其视为设计基线 |
 | 技术栈 | 前端 React 19 + Vite 8 + TypeScript 5.9 已落地；后端与数据库待定 |
 | 源文档快照 | [`docs/00-source/google-doc-snapshot-2026-11-24-v2.md`](docs/00-source/google-doc-snapshot-2026-11-24-v2.md) |
@@ -95,7 +95,7 @@ npm run build
 
 | 编号 | 问题 | 证据 | 影响 |
 | --- | --- | --- | --- |
-| Q-01 | 产品名未统一 | 问卷与数据文件用 Nourish，Figma、代码与包名用 NutriPal | 归档目录、报告与界面文案不一致；改名会波及文件名、链接与校验和 |
+| Q-01 | 问卷名称已统一 | [版本与改名映射](docs/02-research/questionnaire/source/README.md) | 问卷与原型均使用 NutriPal |
 | Q-02 | 任务级用户证据仍不足 | V3 线下问卷已回收 100 份并归档匿名聚合（`data/processed/questionnaire-v3/`）；认知预测试（R-10）未开始，尚无任务级可用性测试 | 首轮功能已有问卷依据，但缺任务成功率、用时等可用性证据（R-09） |
 | Q-03 | 竞品分析未人工核实 | `competitor-matrix.csv` 无逐条可核实来源；R-06/R-07 仍为「要求已记录」 | 不能作为功能取舍的证据 |
 | Q-04 | 归档命名三套风格并存 | v1/v2 用 `F01-preferences.png`；v3 用 Figma 原生名（含空格与 `·`）；`F07l-no-suitable-swaps.png` 又是第三种；`design/exports/README.md` 建议的 `页面名_状态_YYYY-MM-DD.png` 从未使用 | 引用需 URL 编码，报告与脚本链接易断 |

@@ -2,10 +2,10 @@
 
 ## 当前版本
 
-V3 已归档，共 21 题，是当前第三版；研究负责人、伦理说明和线下匿名数据处理规则已确认。第三次会议列出的问卷修改已体现在 V3 的重新编号结构中。正式发放前只剩认知预测试和招募安排。
+V3 已归档，共 21 题，是当前第三版；研究负责人、伦理说明和线下匿名数据处理规则已确认。第三次会议列出的问卷修改已体现在 V3 的重新编号结构中。本轮已归档匿名汇总。
 
-- **参与者版**：[`questionnaire-v3-participant.md`](questionnaire-v3-participant.md)
-- **内部修订报告**：[`questionnaire-v3-design-report.md`](questionnaire-v3-design-report.md)
+- **参与者版**：[`questionnaire-v3-participant.md`](questionnaire-v3-participant.md) · [English](questionnaire-v3-participant.en.md)
+- **内部修订报告**：[`questionnaire-v3-design-report.md`](questionnaire-v3-design-report.md) · [English](questionnaire-v3-design-report.en.md)
 - **原始 DOCX 与文本快照**：[`source/README.md`](source/README.md)
 - **伦理声明状态**：[`ethics-statement.md`](ethics-statement.md)
 
@@ -17,7 +17,7 @@ V3 线下问卷结果已归档：2026-11-10～20 以匿名纸质问卷回收 100
 
 | 数据集 | 类型 | 样本 | 校验 | 入口 |
 | --- | --- | ---: | --- | --- |
-| Nourish V3（线下回收） | 真实参与者回答 · 匿名聚合 | 100 | 100 个唯一 ID；35 条按 Q9 规则跳题；Q1 全部满 18 岁；工作簿时间戳与采集期不一致（见归档 README） | [结果归档](../../../data/processed/questionnaire-v3/README.md) |
+| NutriPal V3（线下回收） | 真实参与者回答 · 匿名聚合 | 100 | 100 个唯一 ID；35 条按 Q9 规则跳题；Q1 全部满 18 岁；工作簿时间戳与采集期不一致（见归档 README） | [结果归档](../../../data/processed/questionnaire-v3/README.md) |
 
 > 用途限制：可作为设计决策的问卷依据，但属便利样本，不得外推总体；个体级回答不得进入公开仓库；任务级可用性证据仍需单独测试。
 
@@ -27,11 +27,11 @@ V3 线下问卷结果已归档：2026-11-10～20 以匿名纸质问卷回收 100
 | --- | --- | --- | --- |
 | V0 / 原始版 | [`history/V0-健康饮食APP_用户调查问卷_20题.pdf`](source/history/V0-健康饮食APP_用户调查问卷_20题.pdf) | 20 | 最初版本，4 页匿名问卷 |
 | V1 | [`history/V1-健康饮食APP_用户调查问卷_23题.pdf`](source/history/V1-健康饮食APP_用户调查问卷_23题.pdf) | 23 | 第一次修订版，4 页匿名问卷 |
-| V2 | [`history/V2-Nourish_Questionnaire_Revision_CN.docx`](source/history/V2-Nourish_Questionnaire_Revision_CN.docx) | 22 | 第二次修订版，含修订报告 |
-| V3 | [`Nourish_Questionnaire_V3_CN.docx`](source/Nourish_Questionnaire_V3_CN.docx) | 21 | 第三次修订版，当前归档版本 |
+| V2 | [`history/V2-nutripal-questionnaire-cn.docx`](source/history/V2-nutripal-questionnaire-cn.docx) | 22 | 第二次修订版，含修订报告 |
+| V3 | [`nutripal-questionnaire-v3-cn.docx`](source/nutripal-questionnaire-v3-cn.docx) | 21 | 第三次修订版，当前归档版本 |
 > 版本序号依据小组确认：20 题 PDF 是最初版本，23 题 PDF 是第一次修订，`Nourish_Questionnaire_Revision_CN.docx` 是第二次修订，当前 V3 是第三次修订。
 
-> 命名提示：问卷文件使用 **Nourish**，现有 Figma 与工程文档使用 **NutriPal**。正式发布前必须确认最终产品名，避免外发材料不一致。
+> 命名提示：问卷文件使用 **NutriPal**，现有 Figma 与工程文档使用 **NutriPal**。产品名已统一。
 
 > 范围提示：V3 聚焦饮食与营养，不包含体力活动和作息。若产品最终定义仍为更广义的 Healthy Lifestyle，需要为活动/作息补充研究；若像当前 Figma 一样聚焦健康饮食，则可在项目范围内明确排除。
 
@@ -67,7 +67,7 @@ V3 线下问卷结果已归档：2026-11-10～20 以匿名纸质问卷回收 100
 
 - [V3 参与者版题目](questionnaire-v3-participant.md)：当前第三版，共 21 道题。
 - [V3 修订与设计映射报告](questionnaire-v3-design-report.md)：记录 Russell 常见错误检查、题目前后映射和 F01–F06 设计对应关系。
-- [原始 DOCX](source/Nourish_Questionnaire_V3_CN.docx) 与[文本快照](source/Nourish_Questionnaire_V3_CN.md)。
+- [原始 DOCX](source/nutripal-questionnaire-v3-cn.docx) 与[文本快照](source/nutripal-questionnaire-v3-cn.md)。
 - [V3 问卷结果归档](../../../data/processed/questionnaire-v3/README.md)：线下回收 100 份真实回答的匿名聚合结果，逐条记录不入库。
 - [伦理声明](ethics-statement.md)：已完成，包含负责人、课程审批要求、匿名线下记录、数据保留/删除规则、退出限制和联系渠道。
 - [V0 题目草案](question-bank.md)：已被 V3 取代，仅保留历史记录。
