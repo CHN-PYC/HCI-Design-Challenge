@@ -24,3 +24,8 @@ coverage/
 # Test output
 test-results/
 playwright-report/
+
+# Participant-level workbooks belong in ignored private storage.
+/data/public-research-workbooks/report research100.xlsx
+/data/public-research-workbooks/review.xlsx
+/data/public-research-workbooks/last-feedback.xlsx
