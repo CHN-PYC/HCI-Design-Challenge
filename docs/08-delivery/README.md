@@ -21,6 +21,10 @@
 
 ## 当前可复用材料
 
+- 主 Slide Deck 大纲 v2（按用户提供 95 页 PDF 顺序重排，含证据状态）：[presentation-outline-v2.md](presentation-outline-v2.md)
+- 主 Slide Deck 分工 v2（按 95 页页码与 Git 提交记录划分）：[presentation-allocation-v2.md](presentation-allocation-v2.md)
+- 内容草稿 PPT 为本地工作文件，不进入仓库归档；内容大纲见上列组内 Markdown 文件。
+- 旧版：大纲 v1（100 页）、分工 v1（页码已失效）保留作对照：[presentation-outline-v1.md](presentation-outline-v1.md) · [presentation-allocation-v1.md](presentation-allocation-v1.md)
 - v1.1 版本变更报告（对比 v1.0，dev 分支待 PR）：[中文](v1.1-change-report.md) · [English](v1.1-change-report.en.md)
 - 考核要求整理与自查清单：`assessment-brief.md`
 - 问题背景与参考文献：`../01-project-definition/background-and-rationale.md`
