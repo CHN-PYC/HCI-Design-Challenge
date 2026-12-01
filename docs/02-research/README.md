@@ -23,7 +23,7 @@
 | 认知预测试 | 待开始 | 计划 3–5 名目标用户，尚未执行 |
 | 正式发放与数据分析 | 已完成 | 线下问卷 2026-11-10～20 回收 100 份；跳题、唯一 ID 与各题计数已校验 |
 | V3 结果归档 | 已归档（真实数据 · 匿名聚合） | 各题分布与结构校验见归档目录；逐条记录按伦理声明只保存在不公开的 `data/raw/` |
-| 竞品搜索与人工核对 | 要求已记录 | 第二次会议待办，负责人 @全体成员 |
+| 竞品搜索与人工核对 | 已整理公开评论，产品现状待成员复核 | 第二次会议待办，负责人 @全体成员 |
 | 确定首轮基础功能 | 已按 v1.2 实现映射 | [匿名问卷汇总与首轮范围](first-round-scope.md)；可用性待实测 |
 
 ## 资料入口
@@ -37,7 +37,7 @@
 - [原始 DOCX 与文本快照](questionnaire/source/README.md)
 - [伦理声明状态](questionnaire/ethics-statement.md)
 - [竞品分析工作区](competitor-analysis/README.md)
-- [竞品矩阵模板](competitor-analysis/competitor-matrix.csv)
+- [五款 App 的竞品证据矩阵](competitor-analysis/competitor-matrix.csv)
 
 ## 数据与隐私
 
