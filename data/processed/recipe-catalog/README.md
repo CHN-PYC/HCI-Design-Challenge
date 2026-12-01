@@ -84,3 +84,4 @@
 - 如用于公开发布，需再次核对 TheMealDB 的使用条款与署名要求。
 - 更新数据时保留 retrievedAt、来源 URL 和稳定 ID，不覆盖用户本地偏好。
 
+运行时 JSON 的 SHA-256 为 `a07f35f3f0220865dc1613b2b8fd90497f7beb737b98e0510003cc9de095d7fa`。在本目录执行 `shasum -a 256 -c checksums.sha256` 可直接核验运行时原件。参见[结构核验](validation.json)及[完整性清单](checksums.sha256)。

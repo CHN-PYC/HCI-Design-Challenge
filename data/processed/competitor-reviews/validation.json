@@ -1,0 +1,28 @@
+{
+  "records": 39192,
+  "bytes": 9532725,
+  "sha256": "036e78c2f831da708414236232d3d6b85ed6fb59b33ee08cec67987050d8060a",
+  "columns": [
+    "tag",
+    "content",
+    "score",
+    "thumbsUpCount",
+    "at",
+    "appName"
+  ],
+  "by_app": {
+    "MyFitnessPal": 7550,
+    "Lose It!": 8556,
+    "Cronometer": 7719,
+    "Yazio": 7246,
+    "FatSecret": 8121
+  },
+  "by_score": {
+    "1": 8754,
+    "2": 3316,
+    "3": 3544,
+    "4": 5415,
+    "5": 18163
+  },
+  "empty_review_count": 1
+}
