@@ -8,8 +8,8 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 题目来源 | [V3 参与者问卷](../../../docs/02-research/questionnaire/questionnaire-v3-participant.md) / `source/Nourish_Questionnaire_V3_CN.docx`（Q1–Q21） |
-| 上一版问卷 | `source/history/V2-Nourish_Questionnaire_EN_Final.docx`（22 题，含蔬果频率题，V3 已删除） |
+| 题目来源 | [V3 参与者问卷](../../../docs/02-research/questionnaire/questionnaire-v3-participant.md) / `source/nutripal-questionnaire-v3-cn.docx`（Q1–Q21） |
+| 上一版问卷 | `source/history/V2-nutripal-questionnaire-en.docx`（22 题，含蔬果频率题，V3 已删除） |
 | 采集方式 | 线下问卷，匿名填写；不收集姓名、联系方式、账号、照片或精确位置 |
 | 采集时间 | 2026-11-10 至 2026-11-20（项目成员确认） |
 | 有效样本 | 100 份，100 个唯一 ID（`001`–`100`），无重复 |

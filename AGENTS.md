@@ -80,8 +80,8 @@ shasum -a 256 -c checksums.sha256
 
 ## 4. 问卷归档（`docs/02-research/questionnaire/`）
 
-- 当前有效版本直接放在 `source/` 根目录：`Nourish_Questionnaire_V3_CN.docx` + 同名 `.md` 转录。
-- 历史版本放 `source/history/`，命名为 `V<N>-<原文件名>.<ext>`，例如 `V2-Nourish_Questionnaire_Revision_CN.docx`。
+- 当前有效版本直接放在 `source/` 根目录：`nutripal-questionnaire-v3-cn.docx` + 同名 `.md` 转录。
+- 历史版本放 `source/history/`，保留 `V<N>-` 前缀；品牌名统一时在 source/README.md 登记原归档名与新路径，例如 `V2-nutripal-questionnaire-cn.docx`。
 - `source/README.md` 必须维护版本表：编号 | 原文件链接 | 题数 | SHA-256 | 用途。
 - 每份原始件都需三项元数据：SHA-256、导入日期、可搜索转录（`.md` 或 `.txt`）。
 - 含内部修订说明的合并 DOCX 不得直接分发；参与者版另存为 `questionnaire-v<N>-participant.md`，修订说明另存为 `questionnaire-v<N>-design-report.md`。
