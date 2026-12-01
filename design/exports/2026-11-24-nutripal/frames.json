@@ -1,0 +1,114 @@
+{
+  "source": {
+    "fileKey": "FzzqscVPbxGe2X56MfWBEW",
+    "fileName": "NutriPal – Healthy Eating App",
+    "pageId": "0:1",
+    "pageName": "App Screens"
+  },
+  "archiveMetadata": {
+    "designCanvasDate": "2026-11-24",
+    "archiveDate": "2026-11-24",
+    "figmaLastModifiedAt": "2026-11-24T13:16:20Z"
+  },
+  "frameSize": {
+    "width": 390,
+    "height": 844
+  },
+  "frames": [
+    {
+      "id": "F01",
+      "figmaNodeId": null,
+      "name": "Dietary & Cultural Preferences",
+      "width": 390,
+      "height": 844,
+      "variant": "default",
+      "screenshot": "screens/F01-preferences.png",
+      "captureSize": {
+        "width": 460,
+        "height": 910
+      }
+    },
+    {
+      "id": "F02",
+      "figmaNodeId": null,
+      "name": "Personalised Meal Recommendations",
+      "width": 390,
+      "height": 844,
+      "variant": "default",
+      "screenshot": "screens/F02-recommendations.png",
+      "captureSize": {
+        "width": 460,
+        "height": 910
+      }
+    },
+    {
+      "id": "F03",
+      "figmaNodeId": null,
+      "name": "Practical Meal Planning",
+      "width": 390,
+      "height": 844,
+      "variant": "default",
+      "screenshot": "screens/F03-meal-plan.png",
+      "captureSize": {
+        "width": 460,
+        "height": 910
+      }
+    },
+    {
+      "id": "F03b",
+      "figmaNodeId": null,
+      "name": "Shopping List",
+      "width": 390,
+      "height": 844,
+      "variant": "default",
+      "screenshot": "screens/F03b-shopping-list.png",
+      "captureSize": {
+        "width": 460,
+        "height": 910
+      }
+    },
+    {
+      "id": "F04",
+      "figmaNodeId": null,
+      "name": "Context-Aware Proactive Assistance",
+      "width": 390,
+      "height": 844,
+      "variant": "default",
+      "screenshot": "screens/F04-proactive-assistance.png",
+      "captureSize": {
+        "width": 460,
+        "height": 910
+      }
+    },
+    {
+      "id": "F05",
+      "figmaNodeId": null,
+      "name": "Notification Control & Explanation",
+      "width": 390,
+      "height": 844,
+      "variant": "default",
+      "screenshot": "screens/F05-nudge-settings.png",
+      "captureSize": {
+        "width": 460,
+        "height": 910
+      }
+    },
+    {
+      "id": "F06",
+      "figmaNodeId": null,
+      "name": "AI Food Recognition & Calorie Estimation",
+      "width": 390,
+      "height": 844,
+      "variant": "default",
+      "screenshot": "screens/F06-food-recognition.png",
+      "captureSize": {
+        "width": 460,
+        "height": 910
+      }
+    }
+  ],
+  "notes": [
+    "Frame IDs use the screen codes preserved in the archive. Numeric Figma node IDs for individual frames were not recorded in the source materials.",
+    "Capture dimensions include space outside the 390 x 844 artboards."
+  ]
+}
