@@ -100,7 +100,7 @@ npm run build
 | Q-03 | 竞品分析未人工核实 | `competitor-matrix.csv` 无逐条可核实来源；R-06/R-07 仍为「要求已记录」 | 不能作为功能取舍的证据 |
 | Q-04 | 归档命名三套风格并存 | v1/v2 用 `F01-preferences.png`；v3 用 Figma 原生名（含空格与 `·`）；`F07l-no-suitable-swaps.png` 又是第三种；`design/exports/README.md` 建议的 `页面名_状态_YYYY-MM-DD.png` 从未使用 | 引用需 URL 编码，报告与脚本链接易断 |
 | Q-05 | 部分归档未进索引 | `artifacts/`（3 个文件）在 README 与 docs 索引中均无引用；原 `data/public-research-workbooks/`（3 个 xlsx）已按伦理声明移出公开仓库，逐条记录改存不公开的 `data/raw/questionnaire-v3/` | 归档不可发现；个体级原始记录不得再放回公开目录 |
-| Q-06 | 归档缺元数据与校验 | `data/processed/competitor-reviews/` 仅 9.5 MB Kaggle CSV，无 README 与 checksums，且未登记在 `data/processed/README.md`；`design/exports/2026-11-24-nutripal/` 无 `checksums.sha256`；`data/processed/recipe-catalog/` 只有 README | 无法验证完整性，也无法说明数据来源与许可 |
+| Q-06 | 归档校验已补齐 | [评论数据](data/processed/competitor-reviews/README.md)与[菜谱目录](data/processed/recipe-catalog/README.md)可按清单验证；v1 设计归档见 #10 | 可核对来源和完整性 |
 | Q-07 | 双语覆盖不完整 | 18 个 `.en.md` 集中在 `docs/03-design/`、`docs/04-engineering/`、`design/` 与 v1.1 报告；01/02/05/06/07/08 无英文版 | `docs/README.md` 的「均提供中英」只对设计/工程目录成立 |
 | Q-08 | 评估闭环未建立 | `docs/07-evaluation/` 只有占位说明；D-05 走查与 D-13 HCI 映射未开始 | 原型无法进入用户测试，Roadmap 的迭代步骤无法启动 |
 | Q-09 | 无后端实现 | 数据层为 `src/data/profile-repository.ts` 本机 Mock，`/api/v1` 仅存在于设计文档 | 演示可运行，但不支持真实账户、跨设备与数据合规 |
