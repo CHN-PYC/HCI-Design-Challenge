@@ -15,6 +15,8 @@ The authoritative API shapes, error codes, and DTOs are in the [System Design](s
 | API-05 | Recipe data | TheMealDB or equivalent | Recommend recipes using cuisine, budget, and meal-time constraints | API terms, cost, rate limits, incomplete nutrition/allergen data | Fixed recipe fixture | `RecipeProvider`, `GET /recommendations` | Mock |
 | API-06 | Photo recognition | Device camera/image-recognition service | Recognise food and estimate calories (candidate) | Not implemented in the first prototype; accuracy, privacy, and ethical risks are high | Mock recognised dish and portion | `FoodRecognitionProvider`, `POST /food-scans` | Mock |
 
+F06 live camera preview uses browser `getUserMedia` for a local viewfinder only. Users can stop it explicitly and page hiding stops it automatically. It is not an input to API-06, captures no frame, uploads nothing, and does not change the Mock recognition state.
+
 ## Verification fields for every API
 
 - Official documentation link and access date

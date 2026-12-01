@@ -3,9 +3,9 @@
 **Language: [中文](figma-implementation-audit.md) | English**
 
 > - Audited release: NutriPal v1.2
-> - Audit date: 2026-11-27
+> - Audit date: 2026-12-01
 > - Visual baseline: [2026-11-25 Figma archive](../../design/exports/2026-11-25-nutripal-v2/README.en.md), file key QHOOV8NcB4Ev499ycoRtZq
-> - Automated acceptance: 25 Vitest/Testing Library tests
+> - Automated acceptance: 37 Vitest/Testing Library tests
 
 ## 1. Method
 
@@ -36,7 +36,7 @@
 | F03b | Passed | New four items and budget, six pantry items, check-off, primary Share and secondary delivery demo |
 | F04 | Passed | Orange→pink→purple gradient, large clock, notification and suggestion cards, all four actions |
 | F05 | Passed | Uses Figma-exported bell/sparkle/moon/plate/droplet/apple SVGs; settings and explanation retained |
-| F06 | Passed | Camera/recognition visuals, orange-pink calorie card, portion stepper, macro bars and Log to Dinner |
+| F06 | Passed | Camera/recognition visuals, orange-pink calorie card, portion stepper, macro bars and Log to Dinner; the optional local preview can be stopped manually or by backgrounding and falls back to the static illustration on failure |
 | F07a–l | Passed | Mapo Tofu fully covers detail, Lower/Higher swaps, browse/preview, Apply/Undo, Dismiss, no-goal and Egg-allergy filtering; other recipes use read-only fallback details |
 | Me | Passed | New setting rows + Accessibility, while restoring v1.0 language, goals, preference summary, nudge preview and privacy |
 
@@ -51,8 +51,8 @@
 
 ## 5. Still uncovered
 
-- Real GPS, weather, notifications, camera, image recognition and recipe Providers.
-- Long-running notification scheduling, permission denial, offline sync and cloud accounts.
+- Real GPS, weather, notifications, camera capture/upload, image recognition and recipe Providers.
+- Long-running notification scheduling, notification-permission denial, offline sync and cloud accounts.
 - Target-user usability testing and real-device font rendering differences.
 
 ## 6. Conclusion

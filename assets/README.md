@@ -13,3 +13,14 @@
 - 用途：项目成员确认的最终奶油色品牌图标，1024 × 1024 SVG。该文件不是正式 Figma 图标的直接导出，不应用它推断其他界面图标已按 Figma 更新。
 - SHA-256：`0abe700b37cb01dce4c7fe5dc2b0edfbd907a944cad74b39358b9ab61c93ebd2`
 
+## F06 相机预览评审截图
+
+- 文件：
+  - [2026-12-01-nutripal-f06-camera-preview-idle.png](2026-12-01-nutripal-f06-camera-preview-idle.png)
+  - [2026-12-01-nutripal-f06-camera-preview-live.png](2026-12-01-nutripal-f06-camera-preview-live.png)
+- 来源：2026-12-01 由本地 Vite 原型在 390 × 844 视口截图；实时画面使用 Chrome fake camera，仅验证视频流与布局，不代表真实食物识别结果。
+- 用途：记录 F06 默认未申请权限，以及相机预览启用后可主动关闭的改后状态，供 PR 评审使用。
+- SHA-256：
+  - `1ad44fd668e4058a1e15558b67fa531df67d5aa1c50251217f490a12e884e86e`
+  - `bca30f68c9dd88221bfebae1ff3b1862aa3b22a8bbeea0b866ee2bfbd50a6824`
+

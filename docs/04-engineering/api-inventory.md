@@ -15,6 +15,8 @@
 | API-05 | 食谱数据 | Supabase `recipes` 表（91 行，TheMealDB 元数据） | 结合菜系、预算和用餐时间推荐食谱 | API 条款、费用、速率限制、营养/过敏信息不足 | 运行时 REST 查询；失败时回退本地 Mock | `RecipeProvider`、`GET /recommendations` | 已接入（只读） |
 | API-06 | 拍照识别 | 设备相机/图像识别服务 | 识别食物并估算热量（候选） | 第一轮原型不实现；准确性、隐私和伦理风险高 | 模拟已识别菜品与份量 | `FoodRecognitionProvider`、`POST /food-scans` | 模拟 |
 
+F06 的实时摄像头预览使用浏览器 `getUserMedia`，只在本机显示取景画面，可主动关闭并在页面隐藏时停止；它不是 API-06 的输入，不截图、不上传，也不改变模拟识别状态。
+
 ## 每个 API 的核实字段
 
 - 官方文档链接与访问日期

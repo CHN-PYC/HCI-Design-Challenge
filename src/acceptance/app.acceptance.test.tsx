@@ -1,7 +1,7 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppRouter } from "../app/AppRouter";
 import {
   DISPLAY_PREFERENCES_STORAGE_KEY,
@@ -48,10 +48,68 @@ function seedOnboardedProfile({
   );
 }
 
+function createMediaStreamMock() {
+  const stop = vi.fn();
+  let endedListener: (() => void) | null = null;
+  const track = {
+    addEventListener: vi.fn((type: string, listener: () => void) => {
+      if (type === "ended") endedListener = listener;
+    }),
+    removeEventListener: vi.fn(),
+    stop,
+  } as unknown as MediaStreamTrack;
+  const stream = {
+    getTracks: vi.fn(() => [track]),
+    getVideoTracks: vi.fn(() => [track]),
+  } as unknown as MediaStream;
+
+  return {
+    stream,
+    track,
+    stop,
+    endTrack: () => endedListener?.(),
+  };
+}
+
+function setGetUserMedia(getUserMedia: ReturnType<typeof vi.fn>) {
+  Object.defineProperty(navigator, "mediaDevices", {
+    configurable: true,
+    value: { getUserMedia } as unknown as MediaDevices,
+  });
+}
+
+function stubVideoPlayback({ rejectPlay = false } = {}) {
+  const play = vi.spyOn(HTMLMediaElement.prototype, "play");
+  if (rejectPlay) {
+    play.mockRejectedValue(new Error("Playback failed"));
+  } else {
+    play.mockResolvedValue(undefined);
+  }
+  vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+}
+
+function mockDocumentVisibility(initial: DocumentVisibilityState) {
+  let current = initial;
+  Object.defineProperty(document, "visibilityState", {
+    configurable: true,
+    get: () => current,
+  });
+  return (next: DocumentVisibilityState) => {
+    current = next;
+    document.dispatchEvent(new Event("visibilitychange"));
+  };
+}
+
 describe("ATDD NutriPal v1.1 acceptance", () => {
   beforeEach(() => {
     localStorage.clear();
     delete document.documentElement.dataset.textSize;
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    Reflect.deleteProperty(navigator, "mediaDevices");
+    Reflect.deleteProperty(document, "visibilityState");
   });
 
   it("renders F01 without simulated device chrome and adds a custom avoidance", async () => {
@@ -431,6 +489,328 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
     await user.click(hydration);
     expect(hydration).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByText("Why you got the last nudge")).toBeInTheDocument();
+  });
+
+  it("starts the F06 camera preview only on request and releases its stream", async () => {
+    const user = userEvent.setup();
+    seedOnboardedProfile();
+    const { stream, track, stop } = createMediaStreamMock();
+    const getUserMedia = vi.fn().mockResolvedValue(stream);
+    setGetUserMedia(getUserMedia);
+    stubVideoPlayback();
+    const view = renderApp("/scan");
+
+    expect(screen.getByText("Camera preview off")).toBeInTheDocument();
+    expect(getUserMedia).not.toHaveBeenCalled();
+
+    await user.click(
+      screen.getByRole("button", { name: /enable camera preview/i }),
+    );
+
+    await waitFor(() => expect(getUserMedia).toHaveBeenCalledTimes(1));
+    expect(getUserMedia).toHaveBeenCalledWith(
+      expect.objectContaining({
+        audio: false,
+        video: expect.objectContaining({
+          facingMode: { ideal: "environment" },
+        }),
+      }),
+    );
+    expect(await screen.findByText("Live preview")).toBeInTheDocument();
+
+    const video = document.querySelector("video");
+    expect(video).not.toBeNull();
+    await waitFor(() => expect(video?.srcObject).toBe(stream));
+    expect(video).toHaveClass("scan-video", "is-live");
+    expect(video?.muted).toBe(true);
+    expect(video?.playsInline).toBe(true);
+
+    view.unmount();
+    expect(stop).toHaveBeenCalledTimes(1);
+    expect(track.removeEventListener).toHaveBeenCalledWith(
+      "ended",
+      expect.any(Function),
+    );
+  });
+
+  it("stops the F06 camera preview on request and can start it again", async () => {
+    const user = userEvent.setup();
+    seedOnboardedProfile();
+    const { stream, stop } = createMediaStreamMock();
+    const getUserMedia = vi.fn().mockResolvedValue(stream);
+    setGetUserMedia(getUserMedia);
+    stubVideoPlayback();
+    renderApp("/scan");
+
+    await user.click(
+      screen.getByRole("button", { name: /enable camera preview/i }),
+    );
+    expect(await screen.findByText("Live preview")).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: /stop camera preview/i }),
+    );
+
+    expect(stop).toHaveBeenCalledTimes(1);
+    expect(document.querySelector("video")?.srcObject).toBeNull();
+    expect(screen.getByText("Camera preview off")).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: /enable camera preview/i }),
+    );
+    await waitFor(() => expect(getUserMedia).toHaveBeenCalledTimes(2));
+    expect(await screen.findByText("Live preview")).toBeInTheDocument();
+  });
+
+  it("stops the F06 camera preview when the document is hidden or pagehide fires", async () => {
+    const user = userEvent.setup();
+    seedOnboardedProfile();
+    const { stream, stop } = createMediaStreamMock();
+    const getUserMedia = vi.fn().mockResolvedValue(stream);
+    setGetUserMedia(getUserMedia);
+    stubVideoPlayback();
+    const setVisibility = mockDocumentVisibility("visible");
+    renderApp("/scan");
+
+    await user.click(
+      screen.getByRole("button", { name: /enable camera preview/i }),
+    );
+    expect(await screen.findByText("Live preview")).toBeInTheDocument();
+
+    await act(async () => setVisibility("hidden"));
+    await waitFor(() => expect(stop).toHaveBeenCalledTimes(1));
+    expect(screen.getByText("Camera preview off")).toBeInTheDocument();
+
+    await act(async () => setVisibility("visible"));
+    expect(getUserMedia).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText("Live preview")).not.toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: /enable camera preview/i }),
+    );
+    expect(await screen.findByText("Live preview")).toBeInTheDocument();
+
+    await act(async () => window.dispatchEvent(new Event("pagehide")));
+    await waitFor(() => expect(stop).toHaveBeenCalledTimes(2));
+    expect(screen.getByText("Camera preview off")).toBeInTheDocument();
+  });
+
+  it("discards a camera stream that arrives while the document is hidden", async () => {
+    const user = userEvent.setup();
+    seedOnboardedProfile();
+    const { stream, stop } = createMediaStreamMock();
+    let resolveCamera: (value: MediaStream) => void = () => {};
+    const pendingCamera = new Promise<MediaStream>((resolve) => {
+      resolveCamera = resolve;
+    });
+    const getUserMedia = vi.fn().mockReturnValue(pendingCamera);
+    setGetUserMedia(getUserMedia);
+    stubVideoPlayback();
+    const setVisibility = mockDocumentVisibility("visible");
+    renderApp("/scan");
+
+    await user.click(
+      screen.getByRole("button", { name: /enable camera preview/i }),
+    );
+    expect(await screen.findByText("Starting camera…")).toBeInTheDocument();
+
+    await act(async () => {
+      setVisibility("hidden");
+      resolveCamera(stream);
+    });
+
+    await waitFor(() => expect(stop).toHaveBeenCalledTimes(1));
+    expect(screen.getByText("Camera preview off")).toBeInTheDocument();
+    await act(async () => setVisibility("visible"));
+    expect(screen.queryByText("Live preview")).not.toBeInTheDocument();
+  });
+
+  it("reports an ended camera track and allows retry", async () => {
+    const user = userEvent.setup();
+    seedOnboardedProfile();
+    const { stream, stop, endTrack } = createMediaStreamMock();
+    const getUserMedia = vi.fn().mockResolvedValue(stream);
+    setGetUserMedia(getUserMedia);
+    stubVideoPlayback();
+    renderApp("/scan");
+
+    await user.click(
+      screen.getByRole("button", { name: /enable camera preview/i }),
+    );
+    expect(await screen.findByText("Live preview")).toBeInTheDocument();
+
+    await act(async () => endTrack());
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      /camera preview stopped/i,
+    );
+    expect(stop).toHaveBeenCalledTimes(1);
+    expect(
+      screen.getByRole("button", { name: /try camera again/i }),
+    ).toBeInTheDocument();
+  });
+
+  it.each([
+    {
+      name: "SecurityError",
+      message: /browser or security context does not support/i,
+      canRetry: false,
+    },
+    {
+      name: "OverconstrainedError",
+      message: /does not support the requested preview mode/i,
+      canRetry: true,
+    },
+  ])(
+    "maps $name without losing the demo result",
+    async ({ name, message, canRetry }) => {
+      const user = userEvent.setup();
+      seedOnboardedProfile();
+      const getUserMedia = vi
+        .fn()
+        .mockRejectedValue(new DOMException(name, name));
+      setGetUserMedia(getUserMedia);
+      stubVideoPlayback();
+      renderApp("/scan");
+
+      await user.click(
+        screen.getByRole("button", { name: /enable camera preview/i }),
+      );
+
+      expect(await screen.findByRole("alert")).toHaveTextContent(message);
+      expect(screen.getByText("Demo result")).toBeInTheDocument();
+      const retry = screen.queryByRole("button", {
+        name: /try camera again/i,
+      });
+      if (canRetry) {
+        expect(retry).toBeInTheDocument();
+      } else {
+        expect(retry).not.toBeInTheDocument();
+      }
+    },
+  );
+
+  it("falls back to the demo scan when camera permission is denied", async () => {
+    const user = userEvent.setup();
+    seedOnboardedProfile();
+    const getUserMedia = vi
+      .fn()
+      .mockRejectedValue(new DOMException("Denied", "NotAllowedError"));
+    setGetUserMedia(getUserMedia);
+    stubVideoPlayback();
+    renderApp("/scan");
+
+    await user.click(
+      screen.getByRole("button", { name: /enable camera preview/i }),
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      /camera permission needed/i,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      /camera access was denied/i,
+    );
+    expect(
+      screen.getByRole("button", { name: /try camera again/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Demo result")).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: /increase portion/i }),
+    );
+    expect(screen.getByLabelText("Estimated calories")).toHaveTextContent(
+      "1,220",
+    );
+  });
+
+  it("reports an unsupported camera without blocking the demo result", async () => {
+    const user = userEvent.setup();
+    seedOnboardedProfile();
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: undefined,
+    });
+    renderApp("/scan");
+
+    await user.click(
+      screen.getByRole("button", { name: /enable camera preview/i }),
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      /security context does not support camera preview/i,
+    );
+    expect(
+      screen.queryByRole("button", { name: /try camera again/i }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /log to dinner/i }),
+    ).toBeInTheDocument();
+  });
+
+  it("offers retry when another app is using the camera", async () => {
+    const user = userEvent.setup();
+    seedOnboardedProfile();
+    const getUserMedia = vi
+      .fn()
+      .mockRejectedValue(new DOMException("Busy", "NotReadableError"));
+    setGetUserMedia(getUserMedia);
+    stubVideoPlayback();
+    renderApp("/scan");
+
+    await user.click(
+      screen.getByRole("button", { name: /enable camera preview/i }),
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      /camera could not start/i,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(/camera is busy/i);
+    expect(
+      screen.getByRole("button", { name: /try camera again/i }),
+    ).toBeInTheDocument();
+  });
+
+  it("reports a preview playback failure and releases the stream", async () => {
+    const user = userEvent.setup();
+    seedOnboardedProfile();
+    const { stream, stop } = createMediaStreamMock();
+    const getUserMedia = vi.fn().mockResolvedValue(stream);
+    setGetUserMedia(getUserMedia);
+    stubVideoPlayback({ rejectPlay: true });
+    renderApp("/scan");
+
+    await user.click(
+      screen.getByRole("button", { name: /enable camera preview/i }),
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      /camera started, but its preview could not play/i,
+    );
+    expect(stop).toHaveBeenCalledTimes(1);
+  });
+
+  it("stops a camera stream that resolves after the scan page unmounts", async () => {
+    const user = userEvent.setup();
+    seedOnboardedProfile();
+    const { stream, stop } = createMediaStreamMock();
+    let resolveCamera: (value: MediaStream) => void = () => {};
+    const pendingCamera = new Promise<MediaStream>((resolve) => {
+      resolveCamera = resolve;
+    });
+    const getUserMedia = vi.fn().mockReturnValue(pendingCamera);
+    setGetUserMedia(getUserMedia);
+    stubVideoPlayback();
+    const view = renderApp("/scan");
+
+    await user.click(
+      screen.getByRole("button", { name: /enable camera preview/i }),
+    );
+    expect(await screen.findByText("Starting camera…")).toBeInTheDocument();
+
+    view.unmount();
+    resolveCamera(stream);
+
+    await waitFor(() => expect(stop).toHaveBeenCalledTimes(1));
   });
 
   it("renders F06, updates the portion and logs the meal", async () => {

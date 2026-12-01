@@ -3,9 +3,9 @@
 **语言：[中文](figma-implementation-audit.md) | [English](figma-implementation-audit.en.md)**
 
 > - 审计版本：NutriPal v1.2
-> - 审计日期：2026-11-27
+> - 审计日期：2026-12-01
 > - 视觉基线：[2026-11-25 Figma 归档](../../design/exports/2026-11-25-nutripal-v2/README.md)，文件 key QHOOV8NcB4Ev499ycoRtZq
-> - 自动化验收：25 条 Vitest/Testing Library 测试
+> - 自动化验收：37 条 Vitest/Testing Library 测试
 
 ## 1. 审计方法
 
@@ -36,7 +36,7 @@
 | F03b | 通过 | 新 4 个采购项与预算、6 个储藏食材、勾选、Share 主操作和配送演示次操作 |
 | F04 | 通过 | 橙→粉→紫渐变、大时钟、通知卡、建议卡、Cook this/Other ideas/Not now/Why |
 | F05 | 通过 | 使用 Figma 导出的 bell/sparkle/moon/plate/droplet/apple 等 SVG；设置与解释逻辑保留 |
-| F06 | 通过 | 相机/识别视觉、红橙热量卡、份量步进、营养条与 Log to Dinner |
+| F06 | 通过 | 相机/识别视觉、红橙热量卡、份量步进、营养条与 Log to Dinner；可选本地实时预览支持主动关闭和后台停止，权限失败时回退静态插画 |
 | F07a–l | 通过 | Mapo Tofu 完整覆盖详情、Lower/Higher 替换、浏览/预览、Apply/Undo、Dismiss、无热量目标与 Egg 过敏过滤；其他菜谱使用只读降级详情 |
 | Me | 通过 | 新设置行 + Accessibility，同时恢复 v1.0 的语言、目标、偏好摘要、提醒预览和隐私说明 |
 
@@ -51,8 +51,8 @@
 
 ## 5. 仍未覆盖
 
-- 真实 GPS、天气、通知、相机、图像识别和食谱 Provider。
-- 真实长期通知调度、权限拒绝、离线同步和云账户。
+- 真实 GPS、天气、通知、相机拍照/上传、图像识别和食谱 Provider。
+- 真实长期通知调度、通知权限拒绝、离线同步和云账户。
 - 目标用户可用性测试与真实设备字体渲染差异。
 
 ## 6. 结论

@@ -259,7 +259,9 @@ flowchart TB
 
 **Interaction rules**
 
-- V1 “Scan” uses a Mock fixture and requests no camera permission; the button returns a result after a fixed delay.
+- V1 “Scan” uses a Mock fixture. Live preview requests camera permission only after the user selects “Enable camera preview”; it never requests automatically, captures a photo, or uploads a frame.
+- If permission is denied, no camera exists, or the context is insecure, restore the static illustration and keep the Mock result available for portion adjustment and logging.
+- Live preview can be stopped at any time with “Stop camera preview”; hiding the page or a `pagehide` event also stops every track and leaves the preview off when the user returns.
 - `− / +` changes only the draft portion; baseline values remain immutable, and displayed values = baseline × portions.
 - When confidence is below 0.8 or the Mock sets `needsReview=true`, highlight “Please verify the dish”.
 - `Edit dish` opens a local Bottom Sheet with fixed candidate dishes; no new page.
@@ -269,12 +271,14 @@ flowchart TB
 **Data rules**
 
 - Raw images or image references must not be persisted; `FoodScanResult` lives in memory.
+- The camera video stream exists only for the lifetime of the local page; an explicit stop, page hiding, `pagehide`, or leaving `/scan` stops every track without capturing frames or writing to storage.
 - `POST /food-logs` uses the current portion-derived values; repeated clicks use the same `Idempotency-Key`.
 - Estimates are not medical advice; the UI must display “Estimated values, for reference only”.
 
 **Acceptance**
 
 - Changing portions from 1 to 3 scales calories and all macros proportionally.
+- Entering F06 does not request permission; an approved stream can be stopped and restarted, does not resume automatically after page hiding, and denial or unsupported devices still allow the Mock flow.
 - Scan failure can be retried; empty results and low confidence can be corrected.
 - Adding to the log updates the F02 summary, while the temporary scan is discarded.
 
@@ -473,7 +477,7 @@ All modules use `loading / success / empty / error`; pages may add derived state
 | F03b `Order for delivery` has no flow | Secondary demo action after Share; no ordering or payment |
 | F04 has no real background trigger | Preview/simulation only; Provider interface reserved |
 | Only Mapo has complete F07 swap data | Other recipes show read-only details; no swaps are fabricated |
-| Real notification/camera permissions are not designed | V1 requests no permissions; real capability needs a separate privacy and failure flow |
+| Real photo capture and recognition are not implemented | The camera is limited to a user-initiated local preview; upload, image recognition, and torch control require separate privacy and failure design |
 
 These decisions keep the first version bounded and avoid hiding missing interaction design behind temporary pages.
 

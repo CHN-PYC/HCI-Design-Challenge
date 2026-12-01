@@ -584,6 +584,7 @@ When no local Profile exists, Mock creates an anonymous profile: `displayName="A
 - Location is limited to a coarse region permitted by the user; trajectories are not recorded.
 - Scan results are temporary by default. A FoodLogEntry is created only after user confirmation.
 - Raw images are not written to logs, `localStorage`, or error reports.
+- The F06 camera preview starts only after explicit user action and provides an explicit stop control; its stream is never uploaded or captured, every track stops on stop, page hiding, `pagehide`, or navigation away, and it never resumes automatically.
 - All user-facing text, buttons, and forms must be keyboard accessible and have readable labels.
 - Touch targets must be at least 44×44px; status must not be communicated by colour alone.
 - Support reduced motion; loading states must not block page reading.

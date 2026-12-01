@@ -37,7 +37,7 @@ npm run preview
 - F03b shopping checklist, budget summary, sharing hand-off and order demo
 - F04 contextual nudge preview with alternate ideas and dismissal
 - F05 interactive nudge settings and recent-nudge explanation
-- F06 scan result with working portion calculations and log-return flow
+- F06 scan result with working portion calculations, log-return flow, and an optional user-initiated local camera preview that can be stopped manually or by backgrounding; denial or unsupported devices fall back to the static illustration
 - Me settings hub retaining language, targets, preference summary, nudge preview and privacy
 - Installable Web App Manifest and production offline shell
 
