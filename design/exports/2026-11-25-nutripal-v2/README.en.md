@@ -6,13 +6,20 @@
 
 Implementation comparison: [default](implementation/screens-gallery.png) · [large text](implementation/screens-gallery-large-text.png)
 
+## Dates
+
+| Date | Meaning |
+| --- | --- |
+| 2026-11-25 | Design canvas date |
+| 2026-11-25 | Archive date |
+| 2026-11-30 | Added frame dimensions, capture paths and integrity checks |
+
 ## Source
 
 - Figma: <https://www.figma.com/design/QHOOV8NcB4Ev499ycoRtZq/>
 - File: `NutriPal – Healthy Eating App (Copy)`
 - File key: `QHOOV8NcB4Ev499ycoRtZq`
 - Page: `App Screens` (`0:1`)
-- Archived: 2026-11-25
 - Artboards: iPhone 390 × 844; F02 is 390 × 936
 - Screens: 8 screens × default/large text = 16 frames
 
@@ -29,14 +36,16 @@ Implementation comparison: [default](implementation/screens-gallery.png) · [lar
 
 | File | Purpose |
 | --- | --- |
-| `screens/*.png` | Sixteen 390 × 844 Figma screen captures |
+| `screens/*.png` | Sixteen Figma screen captures. F02 is 390 × 936, and the others are 390 × 844. |
 | `screens-gallery.png` | Default-size eight-screen overview |
 | `screens-gallery-large-text.png` | Large-text eight-screen overview |
 | `components-gallery.png` | Figma components area |
-| `frames.json` | Frame IDs, names, variants and screenshot names |
+| [`frames.json`](frames.json) | Figma frame IDs, names, dimensions, variants and capture paths |
 | `design-tokens.json` | Colour and search variables plus component index |
-| `checksums.sha256` | SHA-256 for archived images and metadata |
+| [`checksums.sha256`](checksums.sha256) | SHA-256 hashes for the archive files |
+| [`.gitattributes`](.gitattributes) | Enforces LF line endings for Markdown, JSON metadata and manifests |
 | `implementation/` | Implemented v1.1 comparison captures (filled during implementation) |
+| [`implementation/checksums.sha256`](implementation/checksums.sha256) | SHA-256 hashes for implementation captures, with paths relative to the archive root |
 
 ### Implementation comparison
 
@@ -51,16 +60,16 @@ Implementation comparison: [default](implementation/screens-gallery.png) · [lar
 
 ## Screen index
 
-| Frame | Screen | Default capture | Large-text capture |
+| Figma default / large text | Screen | Default capture | Large-text capture |
 | --- | --- | --- | --- |
-| 3:6 | F01 Dietary & Cultural Preferences | `F01-preferences.png` | `F01-preferences-large-text.png` |
-| 3:87 | F02 Personalised Meal Recommendations | `F02-recommendations.png` | `F02-recommendations-large-text.png` |
-| 4:62 | F03 Practical Meal Planning | `F03-meal-plan.png` | `F03-meal-plan-large-text.png` |
-| 4:193 | F04 Context-Aware Proactive Assistance | `F04-proactive-assistance.png` | `F04-proactive-assistance-large-text.png` |
-| 5:112 | F05 Notification Control & Explanation | `F05-nudge-settings.png` | `F05-nudge-settings-large-text.png` |
-| 5:226 | F06 AI Food Recognition & Calorie Estimation | `F06-food-recognition.png` | `F06-food-recognition-large-text.png` |
-| 26:209 | F03b Shopping List | `F03b-shopping-list.png` | `F03b-shopping-list-large-text.png` |
-| 2014:269 | Me Profile & Settings | `ME-profile-settings.png` | `ME-profile-settings-large-text.png` |
+| 3:6 / 2025:723 | F01 Dietary & Cultural Preferences | [PNG](screens/F01-preferences.png) | [PNG](screens/F01-preferences-large-text.png) |
+| 3:87 / 2025:762 | F02 Personalised Meal Recommendations | [PNG](screens/F02-recommendations.png) | [PNG](screens/F02-recommendations-large-text.png) |
+| 4:62 / 2025:827 | F03 Practical Meal Planning | [PNG](screens/F03-meal-plan.png) | [PNG](screens/F03-meal-plan-large-text.png) |
+| 4:193 / 2025:912 | F04 Context-Aware Proactive Assistance | [PNG](screens/F04-proactive-assistance.png) | [PNG](screens/F04-proactive-assistance-large-text.png) |
+| 5:112 / 2025:955 | F05 Notification Control & Explanation | [PNG](screens/F05-nudge-settings.png) | [PNG](screens/F05-nudge-settings-large-text.png) |
+| 5:226 / 2025:1017 | F06 AI Food Recognition & Calorie Estimation | [PNG](screens/F06-food-recognition.png) | [PNG](screens/F06-food-recognition-large-text.png) |
+| 26:209 / 2025:1075 | F03b Shopping List | [PNG](screens/F03b-shopping-list.png) | [PNG](screens/F03b-shopping-list-large-text.png) |
+| 2014:269 / 2021:310 | Me Profile & Settings | [PNG](screens/ME-profile-settings.png) | [PNG](screens/ME-profile-settings-large-text.png) |
 
 ## Design tokens
 
@@ -82,6 +91,7 @@ Components: Button/Primary, Checklist Item, Chip, Cuisine Tile, Me / Accessibili
 | 8 screens × default/large text = 16 frames | Passed |
 | Every capture is 390 wide; F02 is 936 high and the rest are 844 high | Passed |
 | Component and token index | Passed |
-| Source hashes | Passed; see `checksums.sha256` |
+| Archive SHA-256 integrity | All 58 entries passed. Recheck with `shasum -a 256 -c checksums.sha256` from this directory. |
+| Implementation capture SHA-256 integrity | All 33 entries passed. Recheck with `shasum -a 256 -c implementation/checksums.sha256` from this directory. |
 | Pixel-identical to Figma | Not applicable: this folder holds Figma captures; implementation captures live under `implementation/` |
 

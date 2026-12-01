@@ -6,13 +6,20 @@
 
 实现对照：[默认字号](implementation/screens-gallery.png) · [大字号](implementation/screens-gallery-large-text.png)
 
+## 日期
+
+| 日期 | 说明 |
+| --- | --- |
+| 2026-11-25 | 设计画板日期 |
+| 2026-11-25 | 归档日期 |
+| 2026-11-30 | 补录画板尺寸、截图路径与完整性校验 |
+
 ## 来源
 
 - Figma：<https://www.figma.com/design/QHOOV8NcB4Ev499ycoRtZq/>
 - 文件：`NutriPal – Healthy Eating App (Copy)`
 - File key：`QHOOV8NcB4Ev499ycoRtZq`
 - 页面：`App Screens`（`0:1`）
-- 归档日期：2026-11-25
 - 画板：iPhone 390 × 844；F02 为 390 × 936
 - 屏幕：8 个页面 × 默认/大字号 = 16 个 Frame
 
@@ -29,14 +36,16 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `screens/*.png` | 16 个 390 × 844 的 Figma 单屏截图 |
+| `screens/*.png` | 16 张 Figma 单屏截图，F02 为 390 × 936，其余为 390 × 844 |
 | `screens-gallery.png` | 默认字号 8 屏总览 |
 | `screens-gallery-large-text.png` | 大字号 8 屏总览 |
 | `components-gallery.png` | Figma 组件区截图 |
-| `frames.json` | Frame ID、名称、变体与截图文件名 |
+| [`frames.json`](frames.json) | Figma 画板 ID、名称、尺寸、变体与截图路径 |
 | `design-tokens.json` | 颜色、搜索状态变量和组件索引 |
-| `checksums.sha256` | 归档图片与元数据 SHA-256 |
+| [`checksums.sha256`](checksums.sha256) | 全部归档文件的 SHA-256 |
+| [`.gitattributes`](.gitattributes) | 为 Markdown、JSON 元数据和校验清单固定 LF 行尾 |
 | `implementation/` | v1.1 实现后的对照截图（实现阶段补充） |
+| [`implementation/checksums.sha256`](implementation/checksums.sha256) | 实现对照截图的 SHA-256，路径相对于归档根目录 |
 
 ### 实现对照
 
@@ -51,16 +60,16 @@
 
 ## 屏幕索引
 
-| Frame | 页面 | 默认截图 | 大字号截图 |
+| Figma 默认 / 大字号 | 页面 | 默认截图 | 大字号截图 |
 | --- | --- | --- | --- |
-| 3:6 | F01 Dietary & Cultural Preferences | `F01-preferences.png` | `F01-preferences-large-text.png` |
-| 3:87 | F02 Personalised Meal Recommendations | `F02-recommendations.png` | `F02-recommendations-large-text.png` |
-| 4:62 | F03 Practical Meal Planning | `F03-meal-plan.png` | `F03-meal-plan-large-text.png` |
-| 4:193 | F04 Context-Aware Proactive Assistance | `F04-proactive-assistance.png` | `F04-proactive-assistance-large-text.png` |
-| 5:112 | F05 Notification Control & Explanation | `F05-nudge-settings.png` | `F05-nudge-settings-large-text.png` |
-| 5:226 | F06 AI Food Recognition & Calorie Estimation | `F06-food-recognition.png` | `F06-food-recognition-large-text.png` |
-| 26:209 | F03b Shopping List | `F03b-shopping-list.png` | `F03b-shopping-list-large-text.png` |
-| 2014:269 | Me Profile & Settings | `ME-profile-settings.png` | `ME-profile-settings-large-text.png` |
+| 3:6 / 2025:723 | F01 Dietary & Cultural Preferences | [PNG](screens/F01-preferences.png) | [PNG](screens/F01-preferences-large-text.png) |
+| 3:87 / 2025:762 | F02 Personalised Meal Recommendations | [PNG](screens/F02-recommendations.png) | [PNG](screens/F02-recommendations-large-text.png) |
+| 4:62 / 2025:827 | F03 Practical Meal Planning | [PNG](screens/F03-meal-plan.png) | [PNG](screens/F03-meal-plan-large-text.png) |
+| 4:193 / 2025:912 | F04 Context-Aware Proactive Assistance | [PNG](screens/F04-proactive-assistance.png) | [PNG](screens/F04-proactive-assistance-large-text.png) |
+| 5:112 / 2025:955 | F05 Notification Control & Explanation | [PNG](screens/F05-nudge-settings.png) | [PNG](screens/F05-nudge-settings-large-text.png) |
+| 5:226 / 2025:1017 | F06 AI Food Recognition & Calorie Estimation | [PNG](screens/F06-food-recognition.png) | [PNG](screens/F06-food-recognition-large-text.png) |
+| 26:209 / 2025:1075 | F03b Shopping List | [PNG](screens/F03b-shopping-list.png) | [PNG](screens/F03b-shopping-list-large-text.png) |
+| 2014:269 / 2021:310 | Me Profile & Settings | [PNG](screens/ME-profile-settings.png) | [PNG](screens/ME-profile-settings-large-text.png) |
 
 ## 设计 token
 
@@ -82,6 +91,7 @@
 | 8 个页面 × 默认/大字号共 16 个 Frame | 通过 |
 | 每屏宽 390；F02 高 936，其余高 844 | 通过 |
 | 组件与 token 索引 | 通过 |
-| 源文件哈希 | 通过，见 `checksums.sha256` |
+| 归档文件 SHA-256 | 58 项通过，可在本目录复验 `shasum -a 256 -c checksums.sha256` |
+| 实现对照截图 SHA-256 | 33 项通过，可在本目录复验 `shasum -a 256 -c implementation/checksums.sha256` |
 | 与 Figma 逐像素一致 | 不适用：本目录为 Figma 截图；实现稿在 `implementation/` |
 

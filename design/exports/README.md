@@ -13,5 +13,5 @@ design/exports/<YYYY-MM-DD>-<product>-v<N>/
 ## 已归档
 
 - [2026-11-28 NutriPal v3](2026-11-28-nutripal-v3/README.md)：最新设计归档；设计画板日期为 2026-11-25，最后更新于 2026-11-26，包含 16 张主界面截图及 F07 状态记录。
-- [2026-11-25 NutriPal v2](2026-11-25-nutripal-v2/README.md)：历史归档；8 屏默认/大字号共 16 张截图、组件与 token 索引。
+- [2026-11-25 NutriPal v2](2026-11-25-nutripal-v2/README.md)：16 张默认与大字号截图、画板索引、设计 token 和实现对照。完整性清单覆盖整个归档。
 - [2026-11-24 NutriPal](2026-11-24-nutripal/README.md)：Figma 文件快照、7 个屏幕截图、总览图与自带交互的 HTML 副本。
