@@ -9,6 +9,7 @@
 - 系统设计中已固定前后端分离的 API/Repository 边界；该边界与框架无关。
 - 第三次会议已确定：前端使用 TypeScript + 前端组件，后端暂不实现但预留接口。
 - 首版默认使用与 HTTP API 同契约的本地 Mock，不要求先完成后端。
+- 食谱搜索已接入 Supabase 只读 `recipes` 表（91 行，RLS select-only）；`VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` 缺失或请求失败时回退本地 Mock。其余领域数据仍为本地 Mock。
 - 当前脚手架采用 **React 19 + Vite 8 + TypeScript 5.9**，移动端优先 PWA；Vitest + Testing Library 用于 ATDD。
 - 未来后端应实现 `docs/04-engineering/system-design.md` 中的 `/api/v1` 契约，优先采用模块化单体，而不是微服务。
 - 参见 [系统设计](system-design.md) 与 [模块设计](module-design.md)。

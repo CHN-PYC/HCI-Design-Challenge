@@ -140,7 +140,7 @@ flowchart TB
 
 - 展示当天热量与蛋白质/碳水/脂肪摘要。
 - 展示 1–3 个个性化推荐及“为什么推荐”的解释。
-- 提供基于 Supabase 兼容 Mock 的菜品搜索（91 道双语菜谱）；title 为 en/zh 对象，按标题、关键词/食材、分类/地区分层排序，结果按当前语言显示。查询会折叠变音符号，并支持 3 个字符起的拉丁拼写容错与中文单字，例如 tou/toufu → tofu、pabellon → Pabellón、鸡 → 鸡肉菜谱。
+- 提供基于 Supabase 只读 `recipes` 表的菜品搜索（91 道双语菜谱；请求失败时回退本地 Mock）；title 为 en/zh 对象，按标题、关键词/食材、分类/地区分层排序，结果按当前语言显示。查询会折叠变音符号，并支持 3 个字符起的拉丁拼写容错与中文单字，例如 tou/toufu → tofu、pabellon → Pabellón、鸡 → 鸡肉菜谱。
 - 精选卡与搜索结果进入独立 `/recipe/:recipeId`；F07 菜谱页展示营养、详细食材与双语简化做法，Mapo Tofu 额外提供完整食材替换流程。
 - 在页面内展开更多推荐；离开 Home 后通过返回按钮回到 `/home`。
 
@@ -333,7 +333,7 @@ interface DisplayPreferenceRepository {
 **存储规则**
 
 - Mock 存储只保存非敏感领域数据，键名统一为 `nutripal.v1.*`。
-- 菜谱目录是只读 bundle 数据（91 条），不写入 localStorage；替换真实 Supabase 时保持 recipes 表字段不变。
+- 菜谱目录是 Supabase `recipes` 表的只读数据（91 条），本地 bundle 仅作断网兜底；不写入 localStorage。
 - 页面刷新后可恢复：Profile、DietaryPreferences、HealthTargets、MealPlan、ShoppingList、NudgeSettings、FoodLogEntry。
 - 显示偏好保存为 nutripal.v1.display，记录 textSize: default | large；缺失时默认 default。
 - 不保存：原子图像、原始 GPS、完整 Provider 响应、密码/令牌。

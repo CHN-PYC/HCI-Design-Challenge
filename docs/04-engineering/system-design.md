@@ -253,7 +253,7 @@ classDiagram
 | 页面 | 业务能力 | 主要模块 | 首版数据来源 | 状态 |
 | --- | --- | --- | --- | --- |
 | F01 | 保存菜系、饮食风格、过敏/忌口和自定义忌口 | Preferences | MockProfileRepository | 基线 |
-| F02 | 展示每日营养摘要、个性化食谱和 91 道菜谱 Mock 搜索 | Recommendations | MockRecommendationRepository + mock recipes table | 基线 |
+| F02 | 展示每日营养摘要、个性化食谱和 91 道菜谱搜索 | Recommendations | SupabaseRecipeRepository（只读）+ 本地 Mock 兜底 | 基线 |
 | F03 | 生成/查看周餐单、预算与烹饪限制、替换餐食 | Meal Planning | MockMealPlanRepository | 基线 |
 | F03b | 从餐单生成购物清单、预算与勾选 | Shopping List | MockShoppingListRepository | 基线 |
 | F04 | 展示情境化主动建议及原因 | Nudges | Mock Nudge fixture + NotificationScheduler | 模拟 |
@@ -529,7 +529,7 @@ interface FoodLogEntry {
 
 | 抽象接口 | 首版实现 | 真实实现预留 | 关键约束 |
 | --- | --- | --- | --- |
-| `RecipeProvider` | 固定食谱 fixture | TheMealDB 类服务 | 供应商字段不得泄漏到 UI；过敏关系必须有独立数据 |
+| `RecipeProvider` | Supabase `recipes` 表（只读） | TheMealDB 类服务 | 供应商字段不得泄漏到 UI；过敏关系必须有独立数据 |
 | `WeatherProvider` | 固定城市/天气 fixture | Open-Meteo 类服务 | 只传粗略位置；失败时不影响餐单核心流程 |
 | `FoodRecognitionProvider` | 1–3 个食物 fixture | 图片识别服务 | 默认不持久化原始图片；结果必须允许修正 |
 | `NotificationScheduler` | 页面内预览和模拟通知 | Web Push/系统通知 | 不申请权限也能演示；权限失败可解释 |

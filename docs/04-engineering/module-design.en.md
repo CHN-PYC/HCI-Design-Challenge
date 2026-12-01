@@ -140,7 +140,7 @@ flowchart TB
 
 - Show today’s calorie and protein/carbohydrate/fat summary.
 - Show 1–3 personalised recommendations with a “why recommended” explanation.
-- Provide search through a Supabase-compatible mock with 91 bilingual recipes. Titles are en/zh objects, ranked by title, then keyword/ingredient, then category/area, and displayed in the current UI language. Queries fold diacritics and tolerate Latin spelling variants from three characters as well as single Chinese characters, for example tou/toufu → tofu, pabellon → Pabellón, and 鸡 → chicken recipes.
+- Provide search through a read-only Supabase `recipes` table with 91 bilingual recipes, falling back to the local mock on request failure. Titles are en/zh objects, ranked by title, then keyword/ingredient, then category/area, and displayed in the current UI language. Queries fold diacritics and tolerate Latin spelling variants from three characters as well as single Chinese characters, for example tou/toufu → tofu, pabellon → Pabellón, and 鸡 → chicken recipes.
 - Featured cards and search results open a standalone `/recipe/:recipeId`; the F07 page shows nutrition, detailed ingredients and bilingual simple steps, with the complete ingredient-swap flow for Mapo Tofu.
 - Expand more recommendations on the same page; the detail screen returns to `/home` through its back control.
 
@@ -333,7 +333,7 @@ interface DisplayPreferenceRepository {
 **Storage rules**
 
 - Mock storage saves only non-sensitive domain data under keys prefixed `nutripal.v1.*`.
-- The recipe catalog is read-only bundled data (91 rows) and is not written to localStorage; a real Supabase swap keeps the recipes table fields unchanged.
+- The recipe catalog is read-only data in the Supabase `recipes` table (91 rows); the local bundle is only an offline fallback and is not written to localStorage.
 - After reload, restore Profile, DietaryPreferences, HealthTargets, MealPlan, ShoppingList, NudgeSettings, and FoodLogEntry.
 - Display preferences are stored under nutripal.v1.display as textSize: default | large; missing means default.
 - Never save raw images, raw GPS, complete provider responses, passwords, or tokens.

@@ -2,7 +2,7 @@
 
 本仓库基于小组截至 **2026-11-24** 的 [Google Doc 源文档](https://docs.google.com/document/d/1saT3KarlYWZEsDZ_4e_jiKFE5pDmFoJ5wQ47QorzcoU/edit?tab=t.0) 初始化，用于集中管理问题探索、用户研究、原型设计与后续开发资料。
 
-> 当前源文档记录到 **Stage 0 – Problem Exploration**，并已补入第三次会议纪要。2026-11-25 Figma v3 设计基线（最后更新于 2026-11-26）及其 2026-11-28 归档、系统/模块设计基线、V0–V3 问卷和 NutriPal React 原型均已归档；最终功能范围、真实后端与品牌资产仍未确定。
+> 当前源文档记录到 **Stage 0 – Problem Exploration**，并已补入第三次会议纪要。2026-11-25 Figma v3 设计基线（最后更新于 2026-11-26）及其 2026-11-28 归档、系统/模块设计基线、V0–V3 问卷和 NutriPal React 原型均已归档；食谱搜索已接入只读 Supabase，最终功能范围、其余真实后端与品牌资产仍未确定。
 
 ## 项目快照
 
@@ -15,13 +15,13 @@
 | 现阶段 | Stage 0；文档、ATDD 与 NutriPal 原型已完成；8 个核心页面及 F07a–l 菜谱详情流已实现，待团队走查与用户测试 |
 | 产品名称 | NutriPal |
 | 最终功能范围 | 未确定，须由问卷、访谈及竞品分析决定；工程文档将其视为设计基线 |
-| 技术栈 | 前端 React 19 + Vite 8 + TypeScript 5.9 已落地；后端与数据库待定 |
+| 技术栈 | 前端 React 19 + Vite 8 + TypeScript 5.9 已落地；食谱搜索使用 Supabase 只读表，其余后端与数据库待定 |
 | 源文档快照 | [`docs/00-source/google-doc-snapshot-2026-11-24-v2.md`](docs/00-source/google-doc-snapshot-2026-11-24-v2.md) |
 | Figma 设计稿 | [`design/figma/README.md`](design/figma/README.md) |
 | 设计归档 | [2026-11-28 v3 归档](design/exports/2026-11-28-nutripal-v3/README.md)（2026-11-25 画板基线，最后更新于 2026-11-26） |
 | 用户研究问卷 | [`docs/02-research/questionnaire/questionnaire-v3-participant.md`](docs/02-research/questionnaire/questionnaire-v3-participant.md)（V3 为当前第三版；预测试待完成） |
 | 问卷结果 | [V3 问卷结果归档](data/processed/questionnaire-v3/README.md)（2026-11-10～20 线下回收 100 份，匿名聚合；个体记录不入库） |
-| 菜谱数据 | [TheMealDB Mock 菜谱目录](data/processed/recipe-catalog/README.md)（91 道，供 F02 搜索） |
+| 菜谱数据 | Supabase `recipes` 表（91 行，只读 RLS，TheMealDB 元数据）；本地 [Mock 菜谱目录](data/processed/recipe-catalog/README.md) 作为断网兜底 |
 | v1.1 变更报告 | [对比 v1.0](docs/08-delivery/v1.1-change-report.md)（已并入 `main`） |
 | 系统设计 | [`docs/04-engineering/system-design.md`](docs/04-engineering/system-design.md) |
 | 模块设计 | [`docs/04-engineering/module-design.md`](docs/04-engineering/module-design.md) |
@@ -88,6 +88,7 @@ npm run build
 - GitHub Pages: <https://surpasshr.github.io/HCI-Design-Challenge/>
 - 推送到 `main` 后，`.github/workflows/pages.yml` 会自动构建并部署。
 - Pages 构建使用 `VITE_BASE=/HCI-Design-Challenge/`，并生成 SPA 路由回退页 `404.html`。
+- Pages 构建会读取仓库 Secrets `VITE_SUPABASE_URL` 与 `VITE_SUPABASE_PUBLISHABLE_KEY`；未配置时食谱搜索自动回退本地 Mock。
 
 ## 当前存在的问题
 
@@ -103,7 +104,7 @@ npm run build
 | Q-06 | 归档校验已补齐 | [评论数据](data/processed/competitor-reviews/README.md)与[菜谱目录](data/processed/recipe-catalog/README.md)可按清单验证；v1 设计归档见 #10 | 可核对来源和完整性 |
 | Q-07 | 双语覆盖不完整 | 18 个 `.en.md` 集中在 `docs/03-design/`、`docs/04-engineering/`、`design/` 与 v1.1 报告；01/02/05/06/07/08 无英文版 | `docs/README.md` 的「均提供中英」只对设计/工程目录成立 |
 | Q-08 | 评估闭环未建立 | `docs/07-evaluation/` 只有占位说明；D-05 走查与 D-13 HCI 映射未开始 | 原型无法进入用户测试，Roadmap 的迭代步骤无法启动 |
-| Q-09 | 无后端实现 | 数据层为 `src/data/profile-repository.ts` 本机 Mock，`/api/v1` 仅存在于设计文档 | 演示可运行，但不支持真实账户、跨设备与数据合规 |
+| Q-09 | 无完整后端实现 | 食谱搜索已接 Supabase 只读表；其余数据层仍为 `src/data/*-repository.ts` 本机 Mock，`/api/v1` 仅存在于设计文档 | 食谱可跨网络读取；仍不支持真实账户、跨设备与完整数据合规 |
 | Q-10 | 文档状态与 git 实际不一致（已修正） | 原写 v1.1 报告「dev 分支待 PR」，实际已并入 `main` | 误导后续判断，其余状态描述需按同一标准复核 |
 
 ## 当前待办与决策门槛

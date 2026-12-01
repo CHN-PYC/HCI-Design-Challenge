@@ -31,7 +31,7 @@ npm run preview
 - Native-app text behaviour: UI copy is non-selectable, while inputs, textareas and editable regions remain selectable
 - Onboarding redirect for new users
 - F01 preference capture, custom avoidance sheet and Me edit mode with local Mock persistence
-- F02 recommendations with 91-recipe mock Supabase search, diacritic folding, tolerant Latin spelling and single-character Chinese queries
+- F02 recommendations with 91-recipe Supabase search (local mock fallback), diacritic folding, tolerant Latin spelling and single-character Chinese queries
 - F07a–F07l full recipe details with bilingual ingredients and steps, lower/higher calorie swaps, apply/undo, dismissed hints, no-goal and Egg-allergy states
 - F03 meal plan with day selection, pantry editing, swaps and regeneration
 - F03b shopping checklist, budget summary, sharing hand-off and order demo
@@ -43,7 +43,7 @@ npm run preview
 
 Production builds accept a subpath through `VITE_BASE`. GitHub Pages uses `/HCI-Design-Challenge/`; the manifest, router basename and service-worker scope follow that value.
 
-The current data layer is a local storage Mock. It is deliberately isolated behind `src/data/profile-repository.ts` so it can be replaced by the `/api/v1` contract later.
+Profile, preferences and the other domain stores remain local mocks behind their repositories. Recipe search queries a read-only Supabase `recipes` table when `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` are set, and falls back to the bundled mock when the request fails. The publishable key is client-side by design; the table is protected by a select-only RLS policy.
 
 ## Structure
 
@@ -52,7 +52,7 @@ The current data layer is a local storage Mock. It is deliberately isolated behi
 - `src/components/ui`: shared Chip, CuisineTile, Toggle, SegmentedControl, SettingsRow and Sheet
 - `src/domain`: domain types
 - `src/data`: local Mock repositories
-- `src/data/recipe-catalog.json`: 91 read-only recipes for the Supabase-compatible search mock
+- `src/data/recipe-catalog.json`: 91 read-only recipes used as the local fallback and as the seed for the Supabase `recipes` table
 - `src/styles`: v1.1 tokens, shared components and page overrides
 - `src/acceptance`: ATDD acceptance tests
 - `src/test`: test environment setup

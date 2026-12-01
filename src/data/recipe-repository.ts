@@ -2,11 +2,61 @@ import type {
   Recipe,
   RecipeSearchResponse,
 } from "../domain/recipe";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import {
   mockSupabase,
   recipeCatalogMeta,
   recipeRowCount,
 } from "./mock-supabase";
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as
+  | string
+  | undefined;
+const supabaseEnabled =
+  Boolean(supabaseUrl && supabaseKey) && import.meta.env.MODE !== "test";
+const supabase: SupabaseClient | null = supabaseEnabled
+  ? createClient(supabaseUrl!, supabaseKey!)
+  : null;
+
+let recipeBackend: "supabase" | "mock" = "mock";
+
+export function getRecipeDatabaseBackend() {
+  return recipeBackend;
+}
+
+async function loadRecipeRows(): Promise<Recipe[]> {
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("recipes")
+      .select("doc")
+      .limit(200);
+
+    if (!error && data && data.length > 0) {
+      if (recipeBackend !== "supabase") {
+        recipeBackend = "supabase";
+        console.info("[NutriPal] recipe backend: Supabase");
+      }
+      return data.map((row) => row.doc as Recipe);
+    }
+
+    if (error) {
+      console.warn(
+        "[NutriPal] Supabase recipe query failed; using local mock:",
+        error.message,
+      );
+    }
+  }
+
+  if (recipeBackend !== "mock") {
+    recipeBackend = "mock";
+    console.info("[NutriPal] recipe backend: local mock");
+  }
+
+  const result = await mockSupabase.from("recipes").select("*").limit(200);
+  if (result.error) throw new Error(result.error.message);
+  return result.data ?? [];
+}
 
 const STOPWORDS = new Set([
   "a",
@@ -209,18 +259,11 @@ export async function searchRecipes(
     return { mode: "exact", recipes: [], suggestions: [] };
   }
 
-  const result = await mockSupabase
-    .from("recipes")
-    .select("*")
-    .limit(200);
-
-  if (result.error) throw new Error(result.error.message);
+  const rows = await loadRecipeRows();
 
   const tokens = queryTokens(normalized);
   const hasCjk = tokens.some((token) => /[\u3400-\u9fff]/u.test(token));
-  const scored = (result.data ?? []).map((recipe) =>
-    scoreRecipe(recipe, tokens),
-  );
+  const scored = rows.map((recipe) => scoreRecipe(recipe, tokens));
   const byScore = (
     left: ReturnType<typeof scoreRecipe>,
     right: ReturnType<typeof scoreRecipe>,
@@ -267,16 +310,13 @@ export async function searchRecipes(
   return {
     mode: "suggestions",
     recipes: [],
-    suggestions: (result.data ?? []).slice(0, 4),
+    suggestions: rows.slice(0, 4),
   };
 }
 
 export async function getRecipeById(id: string): Promise<Recipe | undefined> {
-  const result = await mockSupabase.from("recipes").select("*").limit(200);
-
-  if (result.error) throw new Error(result.error.message);
-
-  return (result.data ?? []).find((recipe) => recipe.id === id);
+  const rows = await loadRecipeRows();
+  return rows.find((recipe) => recipe.id === id);
 }
 
 export const recipeDatabaseInfo = {
