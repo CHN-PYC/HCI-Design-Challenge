@@ -1,8 +1,12 @@
+<p align="center">
+  <img src="assets/NutriPal-Icon-Cream.svg" width="128" alt="NutriPal icon" />
+</p>
+
 # HCI Design Challenge — Healthy Lifestyle
 
 本仓库基于小组截至 **2026-11-24** 的 [Google Doc 源文档](https://docs.google.com/document/d/1saT3KarlYWZEsDZ_4e_jiKFE5pDmFoJ5wQ47QorzcoU/edit?tab=t.0) 初始化，用于集中管理问题探索、用户研究、原型设计与后续开发资料。
 
-> 当前源文档记录到 **Stage 0 – Problem Exploration**，并已补入第三次会议纪要。2026-11-25 Figma v3 设计基线（最后更新于 2026-11-26）及其 2026-11-28 归档、系统/模块设计基线、V0–V3 问卷和 NutriPal React 原型均已归档；食谱搜索与 F06 AI 识图已接入 Supabase，最终功能范围、其余真实后端与品牌资产仍未确定。
+> 当前源文档记录到 **Stage 0 – Problem Exploration**，并已补入第三次会议纪要。2026-11-25 Figma v3 设计基线（最后更新于 2026-11-26）及其 2026-11-28 归档、系统/模块设计基线、V0–V3 问卷和 NutriPal React 原型均已归档；食谱搜索与 F06 AI 识图已接入 Supabase，应用图标已按归档 SVG 更新，最终功能范围、其余真实后端与完整品牌系统仍未确定。
 
 ## 项目快照
 

@@ -12,6 +12,14 @@
 - 来源：项目成员于 2026-11-29 提供。项目成员确认此 SVG 是 AI 生成或重建的，不是从正式 Figma 文件直接导出；内嵌 C2PA 元数据记录了 Claude 可能创建或修改该文件。保留原有元数据。
 - 用途：项目成员确认的最终奶油色品牌图标，1024 × 1024 SVG。该文件不是正式 Figma 图标的直接导出，不应用它推断其他界面图标已按 Figma 更新。
 - SHA-256：`0abe700b37cb01dce4c7fe5dc2b0edfbd907a944cad74b39358b9ab61c93ebd2`
+- 运行时副本：[public/icons/app-icon.svg](../public/icons/app-icon.svg)，与归档 SVG 字节一致；PNG 派生图标由该文件渲染。
+
+## App icon / favicon 改前改后预览
+
+- 文件：[2026-12-02-nutripal-app-icon-preview.png](2026-12-02-nutripal-app-icon-preview.png)
+- 来源：2026-12-02 使用 `origin/main` 的旧 `public/icons/app-icon.svg` 与已归档的 `NutriPal-Icon-Cream.svg` 生成；包含 64 / 32 / 16 px favicon 与 README 标题区示意。
+- 用途：供应用图标与 favicon 更新 PR 的改前 / 改后视觉验收；README 区域为结构示意，不代表 GitHub 客户端截图。
+- SHA-256：`d9ecbf869d0433ba7e58a462f365d5d465c80c94c91608f5a60b812a0be26b0e`
 
 ## F06 相机预览评审截图
 

@@ -1,5 +1,5 @@
 const BASE = new URL(self.registration.scope).pathname;
-const CACHE_NAME = "nutripal-shell-v2";
+const CACHE_NAME = "nutripal-shell-v3";
 const APP_SHELL = [
   BASE,
   BASE + "index.html",
