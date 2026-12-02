@@ -40,7 +40,7 @@
 ### 不要求
 
 - 真实 GPS、天气、食谱或通知权限；F06 仅提供用户主动开启、可主动关闭的本地相机预览，页面进入后台时停止。
-- 真实图像识别、后端、账号或商店发布。
+- 完整生产后端、账号或商店发布；F06 原型已通过 Supabase AI 代理实现真实图像识别。
 - Figma 状态栏或设备边框；emoji 字形允许随系统字体略有平台差异。
 
 ## 页面规划
@@ -53,7 +53,7 @@
 | F03b | Shopping List | 采购项、预算、已有食材、勾选与分享 | 已实现，含配送演示 |
 | F04 | Context-Aware Proactive Assistance | 锁屏式主动建议与情境解释 | 已实现，渐变背景与全部动作 |
 | F05 | Notification Control & Explanation | 总开关、Snooze、频率、类别、解释与反馈 | 已实现 |
-| F06 | AI Food Recognition & Calorie Estimation | 模拟识别、份量、营养与日志 | 已实现，Mock 识别与可关闭的本地实时预览 |
+| F06 | AI Food Recognition & Calorie Estimation | 拍照识别、份量、营养与日志 | 已实现，AI 严格 JSON 结果 + 显式演示回退 |
 | F07a–l | Recipe Detail & Ingredient Swaps | 菜品详情、低/高热量替换、应用/撤销、过滤与无推荐状态 | 已实现，Mapo Tofu 完整状态流 |
 | Me | Profile & Settings | 个人资料、偏好、通知、语言、大字号等设置 | 已实现，保留 v1.0 内容 |
 

@@ -37,8 +37,8 @@ NutriPal 支持用户管理饮食偏好、查看个性化推荐、规划每周�
 不包含：
 
 - 登录、注册、社交关系、云同步和多用户协作。
-- 真实后端、数据库 schema、部署和监控。
-- 真实 AI 食物识别、推送服务、GPS 后台追踪或智能手表接入。
+- 除 Supabase 只读食谱、F06 识图 Edge Function 与配额表之外的生产后端、完整数据库 schema、部署和监控。
+- F06 之外的推送服务、GPS 后台追踪或智能手表接入。
 - 医疗诊断、治疗建议和“保证无过敏原”的承诺。
 - 购买食材、配送、支付及与第三方商家的真实交易。
 
@@ -211,10 +211,10 @@ classDiagram
     }
     class FoodScanResult {
       +string scanId
-      +string dishName
+      +string source
       +number confidence
-      +number kcal
-      +number portion
+      +number servingWeightG
+      +number caloriesKcal
     }
     class FoodLogEntry {
       +string entryId
@@ -258,7 +258,7 @@ classDiagram
 | F03b | 从餐单生成购物清单、预算与勾选 | Shopping List | MockShoppingListRepository | 基线 |
 | F04 | 展示情境化主动建议及原因 | Nudges | Mock Nudge fixture + NotificationScheduler | 模拟 |
 | F05 | 开关建议、延后、频率、免打扰、解释最近提醒 | Nudges | MockNudgeRepository | 基线 |
-| F06 | 识别/模拟识别食物、调整份量、加入当天记录 | Food Scan | MockFoodScanProvider | 模拟 |
+| F06 | 拍照、AI 识别食物、严格 JSON 校验、调整份量并加入当天记录 | Food Scan | Supabase `food-scans` Edge Function + OpenAI-compatible vision；演示 fixture 仅作显式降级 | 已接入（AI + 演示降级） |
 | F07a–l | 展示菜谱详情并对 Mapo Tofu 演示低/高热量替换、应用/撤销与过敏过滤 | Recipe Detail | RecipeRepository + getRecipeDetail | 基线，Mapo 完整状态流 |
 | Me | 个人资料、偏好/通知入口、语言、大字号、预览提醒和隐私说明 | Display / Profile | MockProfileRepository + DisplayPreferenceRepository | v1.1 独立页面 |
 
@@ -266,7 +266,7 @@ classDiagram
 
 - F02 的 `See all` 仅在同一页面内展开更多推荐，不创建未设计的新路由。
 - F06 的 `Edit dish`、F05 的反馈入口、`Order for delivery` 和真实系统推送不在首版功能范围；UI 应显示明确的演示态说明，不能静默失败。
-- F04 的真实 GPS/后台触发、F06 的真实图像识别仅保留 Provider 接口。
+- F04 的真实 GPS/后台触发仅保留 Provider 接口；F06 的真实图像识别通过 Supabase Edge Function 接入，但菜品编辑、持久化扫描历史和用户测试仍是缺口。
 - F07 替换仅保存在菜谱页面内，不写回餐单、购物清单或 Home 汇总；其他菜谱不生成虚构替换项。
 
 ## 6. API 契约
@@ -309,7 +309,7 @@ classDiagram
 }
 ```
 
-标准错误码：`VALIDATION_ERROR`、`NOT_FOUND`、`CONFLICT`、`PROVIDER_UNAVAILABLE`、`RATE_LIMITED`、`UNAUTHORIZED`（预留）、`INTERNAL_ERROR`。
+标准错误码：`VALIDATION_ERROR`、`NOT_FOUND`、`CONFLICT`、`PROVIDER_UNAVAILABLE`、`RATE_LIMITED`、`UNAUTHORIZED`（预留）、`INTERNAL_ERROR`；F06 额外使用 `INVALID_IMAGE`、`NO_FOOD`、`PROVIDER_TIMEOUT` 和 `INVALID_PROVIDER_RESPONSE`。
 
 ### 6.2 端点
 
@@ -330,6 +330,8 @@ classDiagram
 | POST | `/food-logs` | `FoodLogInput` | `FoodLogEntry` | Food Scan / Daily Log |
 
 `GET /recommendations` 的 `limit` 默认 3，允许 1–10；F02 的 `See all` 使用 10。
+
+`POST /food-scans` 由 Supabase `food-scans` Edge Function 实现，请求为 multipart/form-data，字段 `image` 接受 JPEG/PNG/WebP（最大 2 MB）；每 IP 默认 24 小时 20 次、请求间隔 10 秒，响应仅返回通过严格校验的 JSON。
 
 `GET /nudges/next` 接受 `date`、`localTime`、`coarseLocation`、`activityContext`、`lastMealAt`、`proteinShortfallG` 和重复的 `expiringPantryItems` 参数。只允许城市/地区等粗略位置，不得发送精确坐标或连续轨迹。
 
@@ -370,9 +372,9 @@ interface NudgeContext {
 
 type NudgeSettingsPatch = Partial<Omit<NudgeSettings, "updatedAt">>;
 
+// multipart/form-data: image = JPEG/PNG/WebP, maximum 2 MB
 interface FoodScanInput {
-  imageRef: string;
-  portion?: number;
+  image: Blob;
 }
 
 interface FoodLogInput {
@@ -499,15 +501,18 @@ interface Nudge {
 
 interface FoodScanResult {
   scanId: ID;
-  dishName: string;
+  source: "ai" | "demo";
+  dishName: { en: string; zh: string };
   confidence: number;
-  portion: number;
-  kcal: number;
+  servingWeightG: number;
+  caloriesKcal: number;
   proteinG: number;
   carbsG: number;
   fatG: number;
-  ingredients: string[];
-  needsReview: boolean;
+  ingredients: Array<{
+    name: { en: string; zh: string };
+    glyph: string;
+  }>;
 }
 
 interface FoodLogEntry {
@@ -525,13 +530,13 @@ interface FoodLogEntry {
 }
 ```
 
-## 7. 外部能力与 Mock 策略
+## 7. 外部能力与降级策略
 
 | 抽象接口 | 首版实现 | 真实实现预留 | 关键约束 |
 | --- | --- | --- | --- |
 | `RecipeProvider` | Supabase `recipes` 表（只读） | TheMealDB 类服务 | 供应商字段不得泄漏到 UI；过敏关系必须有独立数据 |
 | `WeatherProvider` | 固定城市/天气 fixture | Open-Meteo 类服务 | 只传粗略位置；失败时不影响餐单核心流程 |
-| `FoodRecognitionProvider` | 1–3 个食物 fixture | 图片识别服务 | 默认不持久化原始图片；结果必须允许修正 |
+| `FoodRecognitionProvider` | Supabase `food-scans` Edge Function 调用 OpenAI-compatible 视觉接口 | 可通过环境变量替换供应商 | 原始图片不持久化；严格 JSON 校验；失败时仅允许显式演示回退 |
 | `NotificationScheduler` | 页面内预览和模拟通知 | Web Push/系统通知 | 不申请权限也能演示；权限失败可解释 |
 | `ProfileStore` | 本地 fixture | 后端数据库 | 导入/清除偏好必须显式 |
 
@@ -555,7 +560,8 @@ Figma 中出现的具体数值用于视觉回归和演示，不作为真实健�
 | F05 | 主动建议开启、Balanced、Quiet hours 22:00–07:30；Hydration reminders 关闭 |
 | F06 | Beef Noodle Soup；92% confidence；1 份 610 kcal / 34g protein / 72g carbs / 18g fat |
 
-`FoodScanResult.portion` 表示份数（1–5），不是克数；界面可同时展示设计稿中的约数克重，但计算以份数为准。
+份数（1–5）是页面状态，不属于 AI 返回的持久 DTO；`FoodScanResult` 保存一份基准营养与约数克重，界面按当前份数重算。
+F06 的固定菜品只用于用户显式选择的演示回退，不得作为 AI 请求失败后的自动结果。
 
 无本地 Profile 时，Mock 创建匿名 profile：`displayName="Alex"` 仅作截图 fixture，`onboardingCompleted=false`，偏好数组为空；健康目标默认 1,900 kcal、Protein 110g、£35/周、≤30 分钟，碳水/脂肪目标未设置。Nudge 默认开启、Balanced、22:00–07:30 免打扰，除 Hydration reminders 外类别开启。
 
@@ -584,7 +590,7 @@ Figma 中出现的具体数值用于视觉回归和演示，不作为真实健�
 - 位置只使用用户允许的粗略区域；不记录轨迹。
 - 扫描结果默认临时保存；用户确认后才创建 FoodLogEntry。
 - 不将原始图像写入日志、localStorage 或错误上报。
-- F06 相机预览只在用户主动点击后启动，并提供明确的关闭操作；视频流不上传、不截帧，主动关闭、页面隐藏、`pagehide` 或离开页面时停止所有轨道，恢复页面后不自动重启。
+- F06 相机预览视频不上传；用户按下快门后才生成一张压缩 JPEG，并通过 Supabase Edge Function 发送给配置的视觉服务做单次识别。NutriPal 与 Supabase 不保存该图片；视频流在关闭、页面隐藏、`pagehide` 或离开页面时停止所有轨道。
 - 所有用户可见文字、按钮和表单均需可键盘访问，并有可读标签。
 - 触控目标最小 44×44 px；状态不能只用颜色表达。
 - 支持减少动效；加载态不得阻塞页面读取。

@@ -24,3 +24,16 @@
   - `1ad44fd668e4058a1e15558b67fa531df67d5aa1c50251217f490a12e884e86e`
   - `bca30f68c9dd88221bfebae1ff3b1862aa3b22a8bbeea0b866ee2bfbd50a6824`
 
+## F06 AI 识图评审截图
+
+- 文件：
+  - [2026-12-01-nutripal-f06-ai-camera.png](2026-12-01-nutripal-f06-ai-camera.png)
+  - [2026-12-01-nutripal-f06-ai-processing.png](2026-12-01-nutripal-f06-ai-processing.png)
+  - [2026-12-01-nutripal-f06-ai-result.png](2026-12-01-nutripal-f06-ai-result.png)
+- 来源：2026-12-01 由本地 Vite 原型在 390 × 844 视口截图。相机画面使用 Chrome fake camera；AI 响应为视觉验收拦截的固定 JSON，不代表真实模型准确度。
+- 用途：记录 F06 自动取景、AI 处理中，以及识别成功后才出现的结果面板；供 PR 评审使用。
+- SHA-256：
+  - `aea0eda5c982ee603089d5988fd0039df0bea693452c5f2684a145ccddc19cc1`
+  - `f291605902207393985d7dbdb698258d3094f2003fe9f6c567085124e5f484c8`
+  - `67e77d8fedacd1dd22d967041fa132bdb08824d9ef5967c4afdf7f8879dbe76b`
+

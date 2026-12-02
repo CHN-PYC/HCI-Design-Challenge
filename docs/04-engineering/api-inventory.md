@@ -2,7 +2,7 @@
 
 **语言：[中文](api-inventory.md) | [English](api-inventory.en.md)**
 
-> 所有状态均为“候选/待验证”。用户研究确认需求前，不应把这些能力视为 MVP 的必备功能。
+> 状态列区分预留、Mock、待验证与已接入；用户研究未确认的能力仍不应视为 MVP 必备功能。
 
 接口形态、错误码和 DTO 的权威定义见 [系统设计](system-design.md#6-api-契约)。本文件记录外部能力及适配器边界，不重复定义响应字段。
 
@@ -13,9 +13,9 @@
 | API-03 | 本地通知 | iOS/Android/Web 通知系统 | 无需打开 App 的主动建议 | 通知权限、后台执行、打扰风险 | F04 预览；不申请真实权限 | `NotificationScheduler` | 模拟 |
 | API-04 | 用户偏好 | 本地设置/数据库 | 健康目标、饮食偏好、提醒设置 | 数据最小化、跨设备一致性、清除机制 | 本地 Mock 持久化 | `PUT /profile/preferences`、`GET/PATCH /nudge-settings` | 基线 |
 | API-05 | 食谱数据 | Supabase `recipes` 表（91 行，TheMealDB 元数据） | 结合菜系、预算和用餐时间推荐食谱 | API 条款、费用、速率限制、营养/过敏信息不足 | 运行时 REST 查询；失败时回退本地 Mock | `RecipeProvider`、`GET /recommendations` | 已接入（只读） |
-| API-06 | 拍照识别 | 设备相机/图像识别服务 | 识别食物并估算热量（候选） | 第一轮原型不实现；准确性、隐私和伦理风险高 | 模拟已识别菜品与份量 | `FoodRecognitionProvider`、`POST /food-scans` | 模拟 |
+| API-06 | 拍照识别 | 设备相机 + Supabase Edge Function + OpenAI-compatible 视觉接口 | 拍摄餐食、识别菜品并估算份量与营养 | 准确性、成本、隐私和伦理风险高；需要服务端密钥与限流 | 用户拍照后发送一张压缩 JPEG；Edge Function 返回严格 JSON；失败时允许显式演示回退 | `FoodRecognitionProvider`、Supabase `food-scans`、`POST /food-scans` | 已接入（AI + 演示降级） |
 
-F06 的实时摄像头预览使用浏览器 `getUserMedia`，只在本机显示取景画面，可主动关闭并在页面隐藏时停止；它不是 API-06 的输入，不截图、不上传，也不改变模拟识别状态。
+F06 的实时视频流仍只在本地显示；按下快门后才把一张压缩 JPEG 发送给 `food-scans`。密钥仅存在 Supabase secrets，图片不写入 Supabase Storage 或数据库；每 IP 默认 24 小时 20 次、请求间隔 10 秒。
 
 ## 每个 API 的核实字段
 

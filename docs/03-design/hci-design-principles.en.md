@@ -49,9 +49,9 @@ Evidence: [Design decisions](design-decisions.md) D-06 and D-07, [Module design]
 
 ### 2.5 Prototyping
 
-**Status: Implemented (Figma and React prototypes); real underlying services: Not implemented (Mock only); user testing: Not tested.**
+**Status: Implemented (Figma and React prototypes); F06 AI recognition: Integrated; other underlying services: Mock/reserved; user testing: Not tested.**
 
-Figma is used to explore screen layouts, interaction states and visual specifications. The React/Vite/TypeScript prototype demonstrates clickable flows, state changes and mock data. These prototypes serve different purposes: static designs cannot substitute for evidence of working interactions. The current prototype does not require real GPS, weather, push notifications, camera recognition or a complete backend.
+Figma is used to explore screen layouts, interaction states and visual specifications. The React/Vite/TypeScript prototype demonstrates clickable flows, state changes and data. These prototypes serve different purposes: static designs cannot substitute for evidence of working interactions. F06 now calls a real vision service through a Supabase Edge Function; GPS, weather, push notifications and the complete backend remain reserved or mocked.
 
 Evidence: [Figma specification](figma-spec.md), [Figma implementation audit](figma-implementation-audit.md), [Acceptance test definitions](../../src/acceptance/app.acceptance.test.tsx).
 
@@ -133,11 +133,11 @@ Evidence: [PreferencesPage.tsx](../../src/pages/PreferencesPage.tsx), [ProfilePr
 
 ### 3.10 Error Recovery — Nielsen
 
-**Status: Partial; real API Retry and recognition correction: Proposed.**
+**Status: Partial; F06 external AI retry: Implemented; dish correction: Proposed.**
 
-F02 displays suggestions when there is no exact match and an error message when a query fails. Users can clear the query and return to the recipe list using Show all recipes. F07 offers navigation back to Home if recipe details fail to load. F06 presents an interface prompt to edit the dish, but the editing logic is not implemented. These recovery paths must not be described as real external API Retry or correction of actual recognition errors.
+F02 displays suggestions when there is no exact match and an error message when a query fails. Users can clear the query and return to the recipe list using Show all recipes. F07 offers navigation back to Home if recipe details fail to load. F06 handles permission, no-food, timeout, rate limiting and invalid AI responses with retry or retake; dish editing remains a prompt without correction logic.
 
-Evidence: [HomePage.tsx](../../src/pages/HomePage.tsx), [RecipeDetailPage.tsx](../../src/pages/RecipeDetailPage.tsx), [ScanPage.tsx](../../src/pages/ScanPage.tsx). Existing search [acceptance test definitions](../../src/acceptance/app.acceptance.test.tsx) cover no-exact-match and suggestion states; dedicated tests for exception branches and recovery from real service failures remain necessary.
+Evidence: [HomePage.tsx](../../src/pages/HomePage.tsx), [RecipeDetailPage.tsx](../../src/pages/RecipeDetailPage.tsx), [ScanPage.tsx](../../src/pages/ScanPage.tsx). The [acceptance test definitions](../../src/acceptance/app.acceptance.test.tsx) cover search suggestions, F06 denial/failure/no-food states, and the explicit demo fallback; real Supabase/model failures and cross-device recovery still require integration testing.
 
 ### 3.11 Permit Easy Reversal of Actions — Shneiderman
 
@@ -165,7 +165,7 @@ Automated acceptance tests check specific interaction assertions, but cannot sub
 | --- | --- | --- |
 | Effectiveness | Search for a recipe in F02 and open F07; select an available swap in an Egg avoidance scenario | Task completion rate, incorrect selections, need for assistance |
 | Efficiency | Find a recipe in F02; locate the shopping list from F03 | Completion time, number of actions, number of backtracks |
-| Safety | Read simulated recognition and estimation results in F06; understand the scope of F07 filtering | Whether users mistake estimates for precise values or believe filtering guarantees allergy safety |
+| Safety | Read AI recognition and estimation results in F06; understand the scope of F07 filtering | Whether users mistake estimates for precise values or believe filtering guarantees allergy safety |
 | Learnability | Use F04/F05 for the first time, explain and disable or postpone a suggestion | First-attempt success rate, points of hesitation, requests for help |
 | Satisfaction (additional evaluation dimension) | Rate perceived control and ease of use after the tasks above | Short rating scale and open-ended feedback |
 
@@ -177,7 +177,7 @@ Automated acceptance tests check specific interaction assertions, but cannot sub
 | Users may select an unsuitable ingredient swap | Constraints / Error prevention | F07 disables Apply until a selection is made; Egg filtering and no-suitable-option state | F07 filtering test definitions; users' understanding of limitations remains to be validated |
 | Users may worry that a swap cannot be reversed | Feedback / Easy reversal | F07 application feedback and Undo | Apply/Undo test definitions; independent reversal by users remains to be observed |
 | Proactive suggestions may cause interruptions | User control and freedom | F04 Not now; F05 frequency and Snooze controls | Control and category-switching test definitions; real trigger timing and acceptance remain to be validated |
-| Nutrition estimates may be mistaken for precise values | Visibility / Safety | F06 estimation text, portion controls and match indicator | Portion test definitions; simulated match values are not actual recognition accuracy, and user understanding remains to be validated |
+| Nutrition estimates may be mistaken for precise values | Visibility / Safety | F06 AI source, confidence, portion controls and verification notice | Portion test definitions; model confidence is not calibrated recognition accuracy, and user understanding remains to be validated |
 
 These design problems are risks or assumptions identified through principles analysis, not observed user problems. Future work should complete the evidence chain of problem → principle → decision → prototype change → evaluation → further iteration using actual research and test records.
 
@@ -187,4 +187,4 @@ These design problems are risks or assumptions identified through principles ana
 - [Recipe search tests](../../src/test/recipe-search.test.ts), [Recipe details tests](../../src/test/recipe-details.test.ts), [Cooking steps tests](../../src/test/recipe-steps.test.ts), [Large-text CSS tests](../../src/test/large-text-css.test.ts).
 - [Figma design archive](../../design/exports/2026-11-25-nutripal-v2/README.md), [Design decision records](design-decisions.md), [Evaluation and iteration](../07-evaluation/README.md).
 
-This document is based solely on static inspection of documentation, source code and test definitions. Automated tests were not rerun and user testing was not conducted as part of this review. Real notifications, retries after external service failures, real image recognition and correction, comprehensive allergy safety validation, cross-module ingredient swap synchronisation and WCAG conformance are outside the verified outcomes of this document. The main presentation should distinguish actual prototype behaviour, design rationale, test coverage and limitations requiring further validation.
+This document is based solely on static inspection of documentation, source code and test definitions; user testing was not conducted as part of this review. F06 real AI recognition is integrated in code, but model accuracy, real-device permission differences and network-failure behaviour still require testing. Real notifications, dish correction, comprehensive allergy safety validation, cross-module ingredient swap synchronisation and WCAG conformance are outside the verified outcomes of this document. The main presentation should distinguish actual prototype behaviour, design rationale, test coverage and limitations requiring further validation.

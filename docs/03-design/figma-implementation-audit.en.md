@@ -5,7 +5,7 @@
 > - Audited release: NutriPal v1.2
 > - Audit date: 2026-12-01
 > - Visual baseline: [2026-11-25 Figma archive](../../design/exports/2026-11-25-nutripal-v2/README.en.md), file key QHOOV8NcB4Ev499ycoRtZq
-> - Automated acceptance: 37 Vitest/Testing Library tests
+> - Automated acceptance: 56 Vitest/Testing Library tests
 
 ## 1. Method
 
@@ -24,7 +24,7 @@
 | Interaction completeness | Passed: search, custom avoidance, plan, nudges, scan and Me settings have acceptance coverage |
 | Icon system | F01 uses Figma emoji; F02–F07/F03b use SVG assets exported from Figma with no hand-drawn substitutes |
 | Device chrome | Not implemented by decision |
-| Real external capabilities | Not implemented; Mock/provisional Providers remain |
+| Real external capabilities | Recipes and F06 AI recognition are integrated through Supabase; GPS, weather, notifications and the complete backend remain Mock/reserved |
 
 ## 3. Screen results
 
@@ -36,7 +36,7 @@
 | F03b | Passed | New four items and budget, six pantry items, check-off, primary Share and secondary delivery demo |
 | F04 | Passed | Orange→pink→purple gradient, large clock, notification and suggestion cards, all four actions |
 | F05 | Passed | Uses Figma-exported bell/sparkle/moon/plate/droplet/apple SVGs; settings and explanation retained |
-| F06 | Passed | Camera/recognition visuals, orange-pink calorie card, portion stepper, macro bars and Log to Dinner; the optional local preview can be stopped manually or by backgrounding and falls back to the static illustration on failure |
+| F06 | Passed | Camera/recognition visuals, orange-pink calorie card, portion stepper, macro bars and Log to Dinner; the result sheet appears only after capture and validated AI JSON, with retry, retake, and explicit demo fallback on failure |
 | F07a–l | Passed | Mapo Tofu fully covers detail, Lower/Higher swaps, browse/preview, Apply/Undo, Dismiss, no-goal and Egg-allergy filtering; other recipes use read-only fallback details |
 | Me | Passed | New setting rows + Accessibility, while restoring v1.0 language, goals, preference summary, nudge preview and privacy |
 
@@ -51,7 +51,7 @@
 
 ## 5. Still uncovered
 
-- Real GPS, weather, notifications, camera capture/upload, image recognition and recipe Providers.
+- Real GPS, weather, notifications, real-device permission differences, and production-grade recipe Providers.
 - Long-running notification scheduling, notification-permission denial, offline sync and cloud accounts.
 - Target-user usability testing and real-device font rendering differences.
 

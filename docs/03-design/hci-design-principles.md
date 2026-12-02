@@ -49,9 +49,9 @@
 
 ### 2.5 Prototyping（原型设计）
 
-**状态：已实现（Implemented）（Figma 与 React 原型）；真实底层服务：未实现（Not implemented — Mock only）；用户测试：未验证（Not tested）。**
+**状态：已实现（Implemented）（Figma 与 React 原型）；F06 AI 识图：已接入（Integrated）；其他底层服务：Mock/预留（Mock/reserved）；用户测试：未验证（Not tested）。**
 
-Figma 用于探索页面布局、交互状态和视觉规范；React/Vite/TypeScript 原型用于展示可点击流程、状态变化及 Mock 数据。两者的用途不同，不能以静态设计稿代替实际交互证据。当前原型不要求真实 GPS、天气、推送、相机识别或完整后端。
+Figma 用于探索页面布局、交互状态和视觉规范；React/Vite/TypeScript 原型用于展示可点击流程、状态变化及数据。两者的用途不同，不能以静态设计稿代替实际交互证据。F06 已通过 Supabase Edge Function 接入真实视觉接口；GPS、天气、推送和完整后端仍为预留或 Mock。
 
 证据：[Figma 规范](figma-spec.md)、[实现一致性审计](figma-implementation-audit.md)、[验收测试定义](../../src/acceptance/app.acceptance.test.tsx)。
 
@@ -133,11 +133,11 @@ F01 支持选择菜系、饮食方式及自定义忌口，并保存到本地用�
 
 ### 3.10 Error Recovery — Nielsen（错误恢复）
 
-**状态：部分实现（Partial）；真实 API Retry 和识别纠错：拟议（Proposed）。**
+**状态：部分实现（Partial）；F06 外部 AI 错误重试：已实现（Implemented）；菜品识别纠错：拟议（Proposed）。**
 
-F02 搜索无精确匹配时展示建议，查询异常时显示错误提示，用户可通过 Show all recipes 清空查询回到菜谱列表。F07 详情加载异常时提供返回 Home 的操作。F06 提供编辑菜品的界面提示，但尚无编辑处理逻辑。上述恢复路径不能被描述为真实外部 API 的 Retry 或真实识别错误纠正。
+F02 搜索无精确匹配时展示建议，查询异常时显示错误提示，用户可通过 Show all recipes 清空查询回到菜谱列表。F07 详情加载异常时提供返回 Home 的操作。F06 已处理权限、无食物、超时、限流和无效 AI 响应，并可重试或重拍；编辑菜品仍只有界面提示，没有纠错处理逻辑。
 
-证据：[HomePage.tsx](../../src/pages/HomePage.tsx)、[RecipeDetailPage.tsx](../../src/pages/RecipeDetailPage.tsx)、[ScanPage.tsx](../../src/pages/ScanPage.tsx)。现有搜索[验收测试定义](../../src/acceptance/app.acceptance.test.tsx)覆盖无精确匹配与建议状态；异常分支的专项测试与真实服务故障恢复仍需补充。
+证据：[HomePage.tsx](../../src/pages/HomePage.tsx)、[RecipeDetailPage.tsx](../../src/pages/RecipeDetailPage.tsx)、[ScanPage.tsx](../../src/pages/ScanPage.tsx)。现有[验收测试定义](../../src/acceptance/app.acceptance.test.tsx)覆盖搜索建议、F06 拒绝/失败/无食物状态和显式演示回退；真实 Supabase/模型故障与跨设备恢复仍需联调。
 
 ### 3.11 Permit Easy Reversal of Actions — Shneiderman（允许轻松撤销操作）
 
@@ -165,7 +165,7 @@ Me 提供中英文切换及全局 Large text 设置；大字号通过显示偏�
 | --- | --- | --- |
 | Effectiveness（有效性） | F02 搜索菜谱并打开 F07；在 Egg 忌口情境下选择可用替换 | 任务完成率、错误选择、是否需要帮助 |
 | Efficiency（效率） | F02 查找菜谱、F03 找到购物清单 | 完成时间、操作次数、回退次数 |
-| Safety（安全性） | F06 阅读模拟识别与估算结果；F07 理解过滤范围 | 是否误认为数值精确或过滤能保证过敏安全 |
+| Safety（安全性） | F06 阅读 AI 识别与估算结果；F07 理解过滤范围 | 是否误认为数值精确或过滤能保证过敏安全 |
 | Learnability（易学性） | 首次使用 F04/F05，解释并关闭或推迟建议 | 首次成功率、犹豫点、求助次数 |
 | Satisfaction（满意度，补充评价维度） | 完成上述任务后评价控制感与易用性 | 简短量表与开放反馈 |
 
@@ -177,7 +177,7 @@ Me 提供中英文切换及全局 Large text 设置；大字号通过显示偏�
 | 用户可能误选食材替换 | Constraints / Error prevention | F07 未选择时禁用 Apply；Egg 过滤与无适合选项状态 | F07 过滤测试定义；待验证用户是否理解限制 |
 | 用户担心替换后无法恢复 | Feedback / Easy reversal | F07 应用反馈与 Undo | 应用/撤销测试定义；待观察用户能否独立撤销 |
 | 主动建议可能造成干扰 | User control and freedom | F04 Not now；F05 频率和 Snooze 控件 | 控件与类别切换测试定义；真实触发时机和接受度待验证 |
-| 营养估算可能被误认为精确 | Visibility / Safety | F06 估算文字、份量控制与匹配提示 | 份量测试定义；模拟匹配数值不是实际识别准确率，待验证理解 |
+| 营养估算可能被误认为精确 | Visibility / Safety | F06 AI 来源、置信度、份量控制与核对提示 | 份量测试定义；模型置信度不是经校准的识别准确率，待验证理解 |
 
 这里的设计问题是原则分析中的风险或假设，并非已经观察到的用户问题。后续应以真实研究和测试记录补全“问题 → 原则 → 决策 → 原型变化 → 评估 → 再迭代”的证据链。
 
@@ -187,4 +187,4 @@ Me 提供中英文切换及全局 Large text 设置；大字号通过显示偏�
 - [菜谱搜索测试](../../src/test/recipe-search.test.ts)、[菜谱详情测试](../../src/test/recipe-details.test.ts)、[烹饪步骤测试](../../src/test/recipe-steps.test.ts)、[大字号 CSS 测试](../../src/test/large-text-css.test.ts)。
 - [Figma 设计归档](../../design/exports/2026-11-25-nutripal-v2/README.md)、[设计决策记录](design-decisions.md)、[评估与迭代](../07-evaluation/README.md)。
 
-本文仅进行文档、源代码和测试定义的静态核对；没有重新运行测试，也没有执行用户测试。真实通知、外部服务故障重试、真实图像识别与纠错、完整过敏安全验证、跨模块食材替换同步和 WCAG 合规性不属于本文已验证成果。主汇报应分别陈述实际原型行为、设计理由、测试覆盖与尚待验证的限制。
+本文仅进行文档、源代码和测试定义的静态核对；没有执行用户测试。F06 的真实 AI 识别已接入代码，但模型准确性、真实设备权限差异和网络故障表现仍需测试；真实通知、菜品纠错、完整过敏安全验证、跨模块食材替换同步和 WCAG 合规性不属于本文已验证成果。主汇报应分别陈述实际原型行为、设计理由、测试覆盖与尚待验证的限制。

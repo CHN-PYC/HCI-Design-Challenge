@@ -1,31 +1,34 @@
-export type FoodGlyphName =
-  | "apple"
-  | "beans"
-  | "beef"
-  | "berries"
-  | "bowl"
-  | "carrot"
-  | "cheese"
-  | "chicken"
-  | "citrus"
-  | "curry"
-  | "egg"
-  | "fish"
-  | "grain"
-  | "leaf"
-  | "noodles"
-  | "onion"
-  | "pancake"
-  | "pasta"
-  | "pie"
-  | "pizza"
-  | "rice"
-  | "salad"
-  | "sauce"
-  | "stew"
-  | "sushi"
-  | "taco"
-  | "tomato"
-  | "wrap"
-  | "yogurt";
+export const FOOD_GLYPH_NAMES = [
+  "apple",
+  "beans",
+  "beef",
+  "berries",
+  "bowl",
+  "carrot",
+  "cheese",
+  "chicken",
+  "citrus",
+  "curry",
+  "egg",
+  "fish",
+  "grain",
+  "leaf",
+  "noodles",
+  "onion",
+  "pancake",
+  "pasta",
+  "pie",
+  "pizza",
+  "rice",
+  "salad",
+  "sauce",
+  "stew",
+  "sushi",
+  "taco",
+  "tomato",
+  "wrap",
+  "yogurt",
+] as const;
+
+export type FoodGlyphName = (typeof FOOD_GLYPH_NAMES)[number];
 

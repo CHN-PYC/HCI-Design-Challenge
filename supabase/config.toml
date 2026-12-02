@@ -1,0 +1,4 @@
+project_id = "ublqmsxhbntagzmbblly"
+
+[functions.food-scans]
+verify_jwt = true

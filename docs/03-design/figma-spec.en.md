@@ -40,7 +40,7 @@ Use a clickable mobile web prototype to validate the core task flows, proactive-
 ### Not required
 
 - Real GPS, weather, recipe or notification permissions; F06 provides only a user-initiated local preview that can be stopped manually and stops when the page is backgrounded.
-- Real image recognition, backend, accounts or store release.
+- A full production backend, accounts or store release; F06 now performs real image recognition through a Supabase AI proxy.
 - Figma status bar or device frame; emoji glyphs may vary slightly by platform font.
 
 ## Screen plan
@@ -53,7 +53,7 @@ Use a clickable mobile web prototype to validate the core task flows, proactive-
 | F03b | Shopping List | Items, budget, pantry, check-off and share | Implemented, with delivery demo |
 | F04 | Context-Aware Proactive Assistance | Lock-screen suggestion and context explanation | Implemented with gradient and all actions |
 | F05 | Notification Control & Explanation | Master toggle, snooze, frequency, categories, explanation and feedback | Implemented |
-| F06 | AI Food Recognition & Calorie Estimation | Simulated recognition, portion, nutrition and log | Implemented with Mock recognition and a stoppable local live preview |
+| F06 | AI Food Recognition & Calorie Estimation | Photo recognition, portion, nutrition and log | Implemented with strict AI JSON and an explicit demo fallback |
 | F07a–l | Recipe Detail & Ingredient Swaps | Recipe detail, lower/higher swaps, apply/undo, filtered and no-recommendation states | Implemented with the complete Mapo Tofu state flow |
 | Me | Profile & Settings | Profile, preferences, notifications, language and large text | Implemented while retaining v1.0 content |
 

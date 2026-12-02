@@ -253,33 +253,39 @@ flowchart TB
 
 **Responsibilities**
 
-- Start a simulated scan or reserve a real image-recognition path.
+- Start the camera automatically, capture a compressed JPEG after the shutter action, and call the Supabase `food-scans` Edge Function.
+- Validate strict AI JSON and map the returned dish, ingredients, portion and nutrition into the existing result sheet.
 - Show detection result, confidence, portion, calories, macronutrients, and ingredients.
 - Adjust 1–5 portions and recalculate values; add the result to the daily log after confirmation.
 
 **Interaction rules**
 
-- V1 “Scan” uses a Mock fixture. Live preview requests camera permission only after the user selects “Enable camera preview”; it never requests automatically, captures a photo, or uploads a frame.
-- If permission is denied, no camera exists, or the context is insecure, restore the static illustration and keep the Mock result available for portion adjustment and logging.
-- Live preview can be stopped at any time with “Stop camera preview”; hiding the page or a `pagehide` event also stops every track and leaves the preview off when the user returns.
-- `− / +` changes only the draft portion; baseline values remain immutable, and displayed values = baseline × portions.
-- When confidence is below 0.8 or the Mock sets `needsReview=true`, highlight “Please verify the dish”.
+- Entering F06 automatically attempts to request camera permission; if the browser blocks a gesture-free request, show an explicit enable button.
+- The initial and viewfinder states render no result sheet. The sheet appears only after capture, a successful AI request, and strict JSON validation.
+- After the shutter, stop the camera, freeze the capture and show processing. Failure, timeout, rate limiting or no food keeps the sheet hidden and offers retry, retake, and an explicit demo fallback.
+- If permission is denied, no camera exists, or the context is insecure, retain the static illustration and never fabricate a successful recognition. Label demo results explicitly.
+- Live preview can be stopped with “Stop camera preview”; hiding the page or `pagehide` stops every track and the preview stays off on return.
+- `− / +` changes only the current result portion; AI baselines remain immutable, and displayed values = baseline × portions.
+- When AI confidence is below 0.6, highlight “Please verify the dish and portion”.
 - `Edit dish` opens a local Bottom Sheet with fixed candidate dishes; no new page.
 - `Log to Dinner` is enabled only after a successful recognition; success returns to `/home`.
 - Closing the scan returns to `/home` and discards the temporary result.
 
 **Data rules**
 
-- Raw images or image references must not be persisted; `FoodScanResult` lives in memory.
-- The camera video stream exists only for the lifetime of the local page; an explicit stop, page hiding, `pagehide`, or leaving `/scan` stops every track without capturing frames or writing to storage.
+- The video stream is never uploaded. Only after the shutter is one JPEG at a maximum 1280 px edge and a target below 1.5 MB sent to the Supabase Edge Function.
+- Raw images, compressed images and image references must not be written to localStorage, Postgres, Storage or error reports; `FoodScanResult` lives in memory.
+- The camera video stream exists only for the lifetime of the local page; stop, page hiding, `pagehide`, or leaving `/scan` stops every track.
+- The AI service receives only the image and fixed output specification, never Profile, location or other user preferences.
 - `POST /food-logs` uses the current portion-derived values; repeated clicks use the same `Idempotency-Key`.
 - Estimates are not medical advice; the UI must display “Estimated values, for reference only”.
 
 **Acceptance**
 
 - Changing portions from 1 to 3 scales calories and all macros proportionally.
-- Entering F06 does not request permission; an approved stream can be stopped and restarted, does not resume automatically after page hiding, and denial or unsupported devices still allow the Mock flow.
-- Scan failure can be retried; empty results and low confidence can be corrected.
+- Entering F06 starts the camera flow; no result sheet exists while viewing, and it appears only after AI completes.
+- Denial, no food, timeout, rate limiting, and invalid JSON never display an AI result; retry and demo fallback remain available.
+- Page hiding or unmount stops the tracks and aborts the AI request; returning does not resume capture or show a result automatically.
 - Adding to the log updates the F02 summary, while the temporary scan is discarded.
 
 ### M08 Repositories and Data Access
@@ -324,7 +330,7 @@ interface NudgeRepository {
 }
 
 interface FoodScanRepository {
-  recognize(input: FoodScanInput): Promise<FoodScanResult>;
+  recognize(image: Blob, signal?: AbortSignal): Promise<FoodScanResult>;
   addToLog(scanId: ID, portion: number): Promise<FoodLogEntry>;
 }
 
@@ -477,7 +483,7 @@ All modules use `loading / success / empty / error`; pages may add derived state
 | F03b `Order for delivery` has no flow | Secondary demo action after Share; no ordering or payment |
 | F04 has no real background trigger | Preview/simulation only; Provider interface reserved |
 | Only Mapo has complete F07 swap data | Other recipes show read-only details; no swaps are fabricated |
-| Real photo capture and recognition are not implemented | The camera is limited to a user-initiated local preview; upload, image recognition, and torch control require separate privacy and failure design |
+| Recognition is integrated, but dish correction, scan history and torch control are not implemented | AI output is limited to the current estimate; failures must retry explicitly or use the labelled demo, never auto-succeed |
 
 These decisions keep the first version bounded and avoid hiding missing interaction design behind temporary pages.
 

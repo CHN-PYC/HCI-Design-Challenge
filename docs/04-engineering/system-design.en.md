@@ -37,8 +37,8 @@ Included:
 Excluded:
 
 - Login, registration, social relationships, cloud sync, or multi-user collaboration.
-- A real backend, database schema, deployment, or monitoring.
-- Real AI food recognition, push delivery, background GPS tracking, or smart-watch integration.
+- A production backend, complete database schema, deployment, or monitoring beyond the Supabase recipe table, F06 scan function, and quota table.
+- Push delivery, background GPS tracking, or smart-watch integration outside F06.
 - Medical diagnosis, treatment advice, or guarantees that a meal is allergen-free.
 - Ingredient purchasing, delivery, payments, or real third-party merchant transactions.
 
@@ -211,10 +211,10 @@ classDiagram
     }
     class FoodScanResult {
       +string scanId
-      +string dishName
+      +string source
       +number confidence
-      +number kcal
-      +number portion
+      +number servingWeightG
+      +number caloriesKcal
     }
     class FoodLogEntry {
       +string entryId
@@ -258,7 +258,7 @@ classDiagram
 | F03b | Generate a shopping list with budget and check-off state from the meal plan | Shopping List | MockShoppingListRepository | Baseline |
 | F04 | Show contextual proactive suggestions and their reasons | Nudges | Mock nudge fixture + NotificationScheduler | Mock |
 | F05 | Enable/disable suggestions, snooze, frequency, quiet hours, and explain the latest nudge | Nudges | MockNudgeRepository | Baseline |
-| F06 | Recognise or simulate food, adjust portion, and add to the daily log | Food Scan | MockFoodScanProvider | Mock |
+| F06 | Capture a photo, recognise food with AI, validate strict JSON, adjust the portion, and add to the daily log | Food Scan | Supabase `food-scans` Edge Function + OpenAI-compatible vision; the fixture is an explicit fallback only | Integrated (AI + demo fallback) |
 | F07a–l | Show recipe details and demo lower/higher swaps, apply/undo and allergen filtering for Mapo Tofu | Recipe Detail | RecipeRepository + getRecipeDetail | Baseline, complete Mapo state flow |
 | Me | Profile, preference/nudge entries, language, large text, nudge preview and privacy | Display / Profile | MockProfileRepository + DisplayPreferenceRepository | Independent v1.1 screen |
 
@@ -266,7 +266,7 @@ The following capabilities remain design gaps and do not create new pages:
 
 - F02 `See all` expands more recommendations inline; it does not create an undesigned route.
 - F06 `Edit dish`, the F05 feedback entry, `Order for delivery`, and real system notifications are outside v1. The UI must show an explicit demo-state explanation rather than silently failing.
-- Real GPS/background triggering in F04 and real image recognition in F06 are preserved only as Provider interfaces.
+- Real GPS/background triggering in F04 remains a Provider interface; F06 recognition is integrated through a Supabase Edge Function, while dish correction, persistent scan history, and user testing remain gaps.
 - F07 swaps remain local to the recipe page and do not update the meal plan, shopping list or Home summary; other recipes do not receive fabricated swaps.
 
 ## 6. API Contract
@@ -309,7 +309,7 @@ Error response:
 }
 ```
 
-Standard error codes: `VALIDATION_ERROR`, `NOT_FOUND`, `CONFLICT`, `PROVIDER_UNAVAILABLE`, `RATE_LIMITED`, `UNAUTHORIZED` (reserved), and `INTERNAL_ERROR`.
+Standard error codes: `VALIDATION_ERROR`, `NOT_FOUND`, `CONFLICT`, `PROVIDER_UNAVAILABLE`, `RATE_LIMITED`, `UNAUTHORIZED` (reserved), and `INTERNAL_ERROR`; F06 additionally uses `INVALID_IMAGE`, `NO_FOOD`, `PROVIDER_TIMEOUT`, and `INVALID_PROVIDER_RESPONSE`.
 
 ### 6.2 Endpoints
 
@@ -330,6 +330,8 @@ Standard error codes: `VALIDATION_ERROR`, `NOT_FOUND`, `CONFLICT`, `PROVIDER_UNA
 | POST | `/food-logs` | `FoodLogInput` | `FoodLogEntry` | Food Scan / Daily Log |
 
 `GET /recommendations` defaults to `limit=3` and accepts 1–10; F02 `See all` uses 10.
+
+`POST /food-scans` is implemented by the Supabase `food-scans` Edge Function. Its multipart/form-data request accepts one JPEG/PNG/WebP `image` up to 2 MB. The default quota is 20 requests per IP per 24 hours with a 10-second cooldown; only strictly validated JSON is returned.
 
 `GET /nudges/next` accepts `date`, `localTime`, `coarseLocation`, `activityContext`, `lastMealAt`, `proteinShortfallG`, and repeated `expiringPantryItems` parameters. Only coarse location such as city/region is permitted; precise coordinates and continuous trajectories must not be sent.
 
@@ -370,9 +372,9 @@ interface NudgeContext {
 
 type NudgeSettingsPatch = Partial<Omit<NudgeSettings, "updatedAt">>;
 
+// multipart/form-data: image = JPEG/PNG/WebP, maximum 2 MB
 interface FoodScanInput {
-  imageRef: string;
-  portion?: number;
+  image: Blob;
 }
 
 interface FoodLogInput {
@@ -499,15 +501,18 @@ interface Nudge {
 
 interface FoodScanResult {
   scanId: ID;
-  dishName: string;
+  source: "ai" | "demo";
+  dishName: { en: string; zh: string };
   confidence: number;
-  portion: number;
-  kcal: number;
+  servingWeightG: number;
+  caloriesKcal: number;
   proteinG: number;
   carbsG: number;
   fatG: number;
-  ingredients: string[];
-  needsReview: boolean;
+  ingredients: Array<{
+    name: { en: string; zh: string };
+    glyph: string;
+  }>;
 }
 
 interface FoodLogEntry {
@@ -525,13 +530,13 @@ interface FoodLogEntry {
 }
 ```
 
-## 7. External Capabilities and Mock Strategy
+## 7. External Capabilities and Fallback Strategy
 
 | Abstract interface | V1 implementation | Reserved real implementation | Key constraint |
 | --- | --- | --- | --- |
 | `RecipeProvider` | Fixed recipe fixture | TheMealDB-like service | Vendor fields must not leak into UI; allergen relationships need separate data |
 | `WeatherProvider` | Fixed city/weather fixture | Open-Meteo-like service | Send coarse location only; failure must not block the meal-plan core flow |
-| `FoodRecognitionProvider` | 1–3 food fixtures | Image-recognition service | Raw images are not persisted by default; users must be able to correct results |
+| `FoodRecognitionProvider` | Supabase `food-scans` Edge Function calling an OpenAI-compatible vision API | Provider can be replaced through environment variables | Raw images are not persisted; strict JSON is validated; only an explicit demo fallback is allowed on failure |
 | `NotificationScheduler` | In-page preview and simulated notifications | Web Push/system notifications | Demo must work without requesting permission; permission failure must be explained |
 | `ProfileStore` | Local fixture | Backend database | Importing/clearing preferences must be explicit |
 
@@ -555,7 +560,8 @@ The specific values visible in Figma are used for visual regression and demonstr
 | F05 | Proactive suggestions on; Balanced; quiet hours 22:00–07:30; Hydration reminders off |
 | F06 | Beef Noodle Soup; 92% confidence; one portion at 610 kcal / 34g protein / 72g carbs / 18g fat |
 
-`FoodScanResult.portion` means number of portions (1–5), not grams. The UI may also show the approximate gram value from the design, but calculations use portion count.
+Portion count (1–5) is page state and is not part of the persisted AI DTO. `FoodScanResult` stores one-serving baseline nutrition and the approximate weight; the UI recalculates for the selected portion.
+The fixed F06 fixture is used only when the user explicitly selects the demo fallback; it must never be inserted automatically after an AI failure.
 
 When no local Profile exists, Mock creates an anonymous profile: `displayName="Alex"` is a screenshot fixture only; `onboardingCompleted=false`; preference arrays are empty. Health targets default to 1,900 kcal, Protein 110g, £35/week, and ≤30 minutes; carbohydrate and fat targets are unset. Nudges default to enabled, Balanced, quiet hours 22:00–07:30, with categories enabled except Hydration reminders.
 
@@ -584,7 +590,7 @@ When no local Profile exists, Mock creates an anonymous profile: `displayName="A
 - Location is limited to a coarse region permitted by the user; trajectories are not recorded.
 - Scan results are temporary by default. A FoodLogEntry is created only after user confirmation.
 - Raw images are not written to logs, `localStorage`, or error reports.
-- The F06 camera preview starts only after explicit user action and provides an explicit stop control; its stream is never uploaded or captured, every track stops on stop, page hiding, `pagehide`, or navigation away, and it never resumes automatically.
+- The F06 live video stream is never uploaded. Only after the user presses the shutter is one compressed JPEG sent through the Supabase Edge Function to the configured vision service for a single recognition attempt. NutriPal and Supabase do not store the image; every camera track stops on close, page hiding, `pagehide`, or navigation.
 - All user-facing text, buttons, and forms must be keyboard accessible and have readable labels.
 - Touch targets must be at least 44×44px; status must not be communicated by colour alone.
 - Support reduced motion; loading states must not block page reading.

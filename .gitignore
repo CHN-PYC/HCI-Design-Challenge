@@ -20,6 +20,8 @@ dist/
 coverage/
 .vite/
 *.tsbuildinfo
+supabase/.temp/
+supabase/.branches/
 
 # Test output
 test-results/

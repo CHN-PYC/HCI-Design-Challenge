@@ -6,8 +6,38 @@ import { AppRouter } from "../app/AppRouter";
 import {
   DISPLAY_PREFERENCES_STORAGE_KEY,
 } from "../data/display-preference-repository";
+import { recognizeFoodImage } from "../data/food-scan-repository";
 import { PROFILE_STORAGE_KEY } from "../data/profile-repository";
 import { LANGUAGE_STORAGE_KEY } from "../i18n/language";
+import {
+  FoodScanRequestError,
+  type FoodScanResult,
+} from "../domain/food-scan";
+
+vi.mock("../data/food-scan-repository", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("../data/food-scan-repository")>();
+  return { ...actual, recognizeFoodImage: vi.fn() };
+});
+
+const mockedRecognizeFoodImage = vi.mocked(recognizeFoodImage);
+
+const AI_FOOD_SCAN_RESULT: FoodScanResult = {
+  scanId: "ai-beef-noodle-soup",
+  source: "ai",
+  dishName: { en: "Beef Noodle Soup", zh: "牛肉面" },
+  confidence: 0.88,
+  servingWeightG: 520,
+  caloriesKcal: 580,
+  proteinG: 31,
+  carbsG: 66,
+  fatG: 17,
+  ingredients: [
+    { name: { en: "Noodles", zh: "面条" }, glyph: "noodles" },
+    { name: { en: "Beef", zh: "牛肉" }, glyph: "beef" },
+    { name: { en: "Bok choy", zh: "小白菜" }, glyph: "leaf" },
+  ],
+};
 
 function renderApp(route: string) {
   return render(
@@ -88,6 +118,33 @@ function stubVideoPlayback({ rejectPlay = false } = {}) {
   vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
 }
 
+function stubCapture() {
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+    drawImage: vi.fn(),
+  } as unknown as CanvasRenderingContext2D);
+  vi.spyOn(HTMLCanvasElement.prototype, "toBlob").mockImplementation(
+    (callback) => callback(new Blob(["meal"], { type: "image/jpeg" })),
+  );
+}
+
+function setVideoDimensions() {
+  const video = document.querySelector("video");
+  if (!video) throw new Error("Video element not found");
+  Object.defineProperty(video, "videoWidth", {
+    configurable: true,
+    value: 640,
+  });
+  Object.defineProperty(video, "videoHeight", {
+    configurable: true,
+    value: 480,
+  });
+}
+
+async function waitForLiveCamera() {
+  await screen.findByRole("button", { name: /take photo/i });
+  setVideoDimensions();
+}
+
 function mockDocumentVisibility(initial: DocumentVisibilityState) {
   let current = initial;
   Object.defineProperty(document, "visibilityState", {
@@ -104,6 +161,7 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
   beforeEach(() => {
     localStorage.clear();
     delete document.documentElement.dataset.textSize;
+    mockedRecognizeFoodImage.mockReset();
   });
 
   afterEach(() => {
@@ -491,21 +549,13 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
     expect(screen.getByText("Why you got the last nudge")).toBeInTheDocument();
   });
 
-  it("starts the F06 camera preview only on request and releases its stream", async () => {
-    const user = userEvent.setup();
+  it("starts the F06 camera preview on entry and releases its stream", async () => {
     seedOnboardedProfile();
     const { stream, track, stop } = createMediaStreamMock();
     const getUserMedia = vi.fn().mockResolvedValue(stream);
     setGetUserMedia(getUserMedia);
     stubVideoPlayback();
     const view = renderApp("/scan");
-
-    expect(screen.getByText("Camera preview off")).toBeInTheDocument();
-    expect(getUserMedia).not.toHaveBeenCalled();
-
-    await user.click(
-      screen.getByRole("button", { name: /enable camera preview/i }),
-    );
 
     await waitFor(() => expect(getUserMedia).toHaveBeenCalledTimes(1));
     expect(getUserMedia).toHaveBeenCalledWith(
@@ -516,7 +566,9 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
         }),
       }),
     );
-    expect(await screen.findByText("Live preview")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("button", { name: /take photo/i }),
+    ).toBeInTheDocument();
 
     const video = document.querySelector("video");
     expect(video).not.toBeNull();
@@ -542,10 +594,9 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
     stubVideoPlayback();
     renderApp("/scan");
 
-    await user.click(
-      screen.getByRole("button", { name: /enable camera preview/i }),
-    );
-    expect(await screen.findByText("Live preview")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("button", { name: /take photo/i }),
+    ).toBeInTheDocument();
 
     await user.click(
       screen.getByRole("button", { name: /stop camera preview/i }),
@@ -559,7 +610,9 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
       screen.getByRole("button", { name: /enable camera preview/i }),
     );
     await waitFor(() => expect(getUserMedia).toHaveBeenCalledTimes(2));
-    expect(await screen.findByText("Live preview")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("button", { name: /take photo/i }),
+    ).toBeInTheDocument();
   });
 
   it("stops the F06 camera preview when the document is hidden or pagehide fires", async () => {
@@ -572,10 +625,9 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
     const setVisibility = mockDocumentVisibility("visible");
     renderApp("/scan");
 
-    await user.click(
-      screen.getByRole("button", { name: /enable camera preview/i }),
-    );
-    expect(await screen.findByText("Live preview")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("button", { name: /take photo/i }),
+    ).toBeInTheDocument();
 
     await act(async () => setVisibility("hidden"));
     await waitFor(() => expect(stop).toHaveBeenCalledTimes(1));
@@ -583,12 +635,16 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
 
     await act(async () => setVisibility("visible"));
     expect(getUserMedia).toHaveBeenCalledTimes(1);
-    expect(screen.queryByText("Live preview")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /take photo/i }),
+    ).not.toBeInTheDocument();
 
     await user.click(
       screen.getByRole("button", { name: /enable camera preview/i }),
     );
-    expect(await screen.findByText("Live preview")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("button", { name: /take photo/i }),
+    ).toBeInTheDocument();
 
     await act(async () => window.dispatchEvent(new Event("pagehide")));
     await waitFor(() => expect(stop).toHaveBeenCalledTimes(2));
@@ -596,7 +652,6 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
   });
 
   it("discards a camera stream that arrives while the document is hidden", async () => {
-    const user = userEvent.setup();
     seedOnboardedProfile();
     const { stream, stop } = createMediaStreamMock();
     let resolveCamera: (value: MediaStream) => void = () => {};
@@ -609,9 +664,6 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
     const setVisibility = mockDocumentVisibility("visible");
     renderApp("/scan");
 
-    await user.click(
-      screen.getByRole("button", { name: /enable camera preview/i }),
-    );
     expect(await screen.findByText("Starting camera…")).toBeInTheDocument();
 
     await act(async () => {
@@ -622,11 +674,12 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
     await waitFor(() => expect(stop).toHaveBeenCalledTimes(1));
     expect(screen.getByText("Camera preview off")).toBeInTheDocument();
     await act(async () => setVisibility("visible"));
-    expect(screen.queryByText("Live preview")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /take photo/i }),
+    ).not.toBeInTheDocument();
   });
 
   it("reports an ended camera track and allows retry", async () => {
-    const user = userEvent.setup();
     seedOnboardedProfile();
     const { stream, stop, endTrack } = createMediaStreamMock();
     const getUserMedia = vi.fn().mockResolvedValue(stream);
@@ -634,10 +687,9 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
     stubVideoPlayback();
     renderApp("/scan");
 
-    await user.click(
-      screen.getByRole("button", { name: /enable camera preview/i }),
-    );
-    expect(await screen.findByText("Live preview")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("button", { name: /take photo/i }),
+    ).toBeInTheDocument();
 
     await act(async () => endTrack());
 
@@ -662,9 +714,8 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
       canRetry: true,
     },
   ])(
-    "maps $name without losing the demo result",
+    "maps $name and keeps the demo fallback available",
     async ({ name, message, canRetry }) => {
-      const user = userEvent.setup();
       seedOnboardedProfile();
       const getUserMedia = vi
         .fn()
@@ -673,12 +724,10 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
       stubVideoPlayback();
       renderApp("/scan");
 
-      await user.click(
-        screen.getByRole("button", { name: /enable camera preview/i }),
-      );
-
       expect(await screen.findByRole("alert")).toHaveTextContent(message);
-      expect(screen.getByText("Demo result")).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: /use demo result/i }),
+      ).toBeInTheDocument();
       const retry = screen.queryByRole("button", {
         name: /try camera again/i,
       });
@@ -700,10 +749,6 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
     stubVideoPlayback();
     renderApp("/scan");
 
-    await user.click(
-      screen.getByRole("button", { name: /enable camera preview/i }),
-    );
-
     expect(await screen.findByRole("alert")).toHaveTextContent(
       /camera permission needed/i,
     );
@@ -713,6 +758,13 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
     expect(
       screen.getByRole("button", { name: /try camera again/i }),
     ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /log to dinner/i }),
+    ).not.toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: /use demo result/i }),
+    );
     expect(screen.getByText("Demo result")).toBeInTheDocument();
 
     await user.click(
@@ -724,17 +776,12 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
   });
 
   it("reports an unsupported camera without blocking the demo result", async () => {
-    const user = userEvent.setup();
     seedOnboardedProfile();
     Object.defineProperty(navigator, "mediaDevices", {
       configurable: true,
       value: undefined,
     });
     renderApp("/scan");
-
-    await user.click(
-      screen.getByRole("button", { name: /enable camera preview/i }),
-    );
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
       /security context does not support camera preview/i,
@@ -743,12 +790,14 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
       screen.queryByRole("button", { name: /try camera again/i }),
     ).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /log to dinner/i }),
+      screen.queryByRole("button", { name: /log to dinner/i }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /use demo result/i }),
     ).toBeInTheDocument();
   });
 
   it("offers retry when another app is using the camera", async () => {
-    const user = userEvent.setup();
     seedOnboardedProfile();
     const getUserMedia = vi
       .fn()
@@ -756,10 +805,6 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
     setGetUserMedia(getUserMedia);
     stubVideoPlayback();
     renderApp("/scan");
-
-    await user.click(
-      screen.getByRole("button", { name: /enable camera preview/i }),
-    );
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
       /camera could not start/i,
@@ -771,17 +816,12 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
   });
 
   it("reports a preview playback failure and releases the stream", async () => {
-    const user = userEvent.setup();
     seedOnboardedProfile();
     const { stream, stop } = createMediaStreamMock();
     const getUserMedia = vi.fn().mockResolvedValue(stream);
     setGetUserMedia(getUserMedia);
     stubVideoPlayback({ rejectPlay: true });
     renderApp("/scan");
-
-    await user.click(
-      screen.getByRole("button", { name: /enable camera preview/i }),
-    );
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
       /camera started, but its preview could not play/i,
@@ -790,7 +830,6 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
   });
 
   it("stops a camera stream that resolves after the scan page unmounts", async () => {
-    const user = userEvent.setup();
     seedOnboardedProfile();
     const { stream, stop } = createMediaStreamMock();
     let resolveCamera: (value: MediaStream) => void = () => {};
@@ -802,9 +841,6 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
     stubVideoPlayback();
     const view = renderApp("/scan");
 
-    await user.click(
-      screen.getByRole("button", { name: /enable camera preview/i }),
-    );
     expect(await screen.findByText("Starting camera…")).toBeInTheDocument();
 
     view.unmount();
@@ -813,28 +849,150 @@ describe("ATDD NutriPal v1.1 acceptance", () => {
     await waitFor(() => expect(stop).toHaveBeenCalledTimes(1));
   });
 
-  it("renders F06, updates the portion and logs the meal", async () => {
+  it("shows the F06 result only after AI recognition, then updates portion and logs", async () => {
     const user = userEvent.setup();
     seedOnboardedProfile();
+    const { stream } = createMediaStreamMock();
+    setGetUserMedia(vi.fn().mockResolvedValue(stream));
+    stubVideoPlayback();
+    stubCapture();
+    let resolveRecognition!: (value: FoodScanResult) => void;
+    mockedRecognizeFoodImage.mockReturnValue(
+      new Promise<FoodScanResult>((resolve) => {
+        resolveRecognition = resolve;
+      }),
+    );
     renderApp("/scan");
 
     expect(await screen.findByText("Scan food")).toBeInTheDocument();
-    expect(screen.getByText("Beef Noodle Soup")).toBeInTheDocument();
-    expect(screen.getByText("92% match")).toBeInTheDocument();
-    expect(screen.getByLabelText("Estimated calories")).toHaveTextContent("610");
+    expect(
+      screen.queryByRole("heading", { name: /beef noodle soup/i }),
+    ).not.toBeInTheDocument();
+    await waitForLiveCamera();
+
+    await user.click(screen.getByRole("button", { name: /take photo/i }));
+    expect(await screen.findByText("Analysing your meal…")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: /beef noodle soup/i }),
+    ).not.toBeInTheDocument();
+    expect(mockedRecognizeFoodImage).toHaveBeenCalledWith(
+      expect.any(Blob),
+      expect.any(AbortSignal),
+    );
+
+    await act(async () => resolveRecognition(AI_FOOD_SCAN_RESULT));
+
+    expect(
+      await screen.findByRole("heading", { name: "Beef Noodle Soup" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("AI estimate")).toBeInTheDocument();
+    expect(screen.getByText(/88% confidence/i)).toBeInTheDocument();
+    expect(screen.getByLabelText("Estimated calories")).toHaveTextContent("580");
     expect(screen.getByLabelText("Portion quantity")).toHaveTextContent("1");
     expect(
       screen.queryByRole("navigation", { name: /primary navigation/i }),
     ).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /increase portion/i }));
-    expect(screen.getByLabelText("Estimated calories")).toHaveTextContent("1,220");
-    expect(screen.getByText("68 g")).toBeInTheDocument();
+    expect(screen.getByLabelText("Estimated calories")).toHaveTextContent("1,160");
+    expect(screen.getByText("62 g")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /log to dinner/i }));
     expect(
       await screen.findByRole("heading", { name: /what.s on your plate today/i }),
     ).toBeInTheDocument();
+  });
+
+  it("keeps the F06 sheet hidden on AI failure and offers retry or demo", async () => {
+    const user = userEvent.setup();
+    seedOnboardedProfile();
+    const { stream } = createMediaStreamMock();
+    setGetUserMedia(vi.fn().mockResolvedValue(stream));
+    stubVideoPlayback();
+    stubCapture();
+    mockedRecognizeFoodImage.mockRejectedValue(
+      new FoodScanRequestError("PROVIDER_ERROR", "Provider failed"),
+    );
+    renderApp("/scan");
+
+    await waitForLiveCamera();
+    await user.click(screen.getByRole("button", { name: /take photo/i }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      /could not analyse this photo/i,
+    );
+    expect(
+      screen.queryByRole("heading", { name: /beef noodle soup/i }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /log to dinner/i }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /try again/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /use demo result/i }),
+    ).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: /use demo result/i }),
+    );
+    expect(
+      screen.getByRole("heading", { name: "Beef Noodle Soup" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Demo result")).toBeInTheDocument();
+  });
+
+  it("keeps the F06 sheet hidden when AI detects no food", async () => {
+    const user = userEvent.setup();
+    seedOnboardedProfile();
+    const { stream } = createMediaStreamMock();
+    setGetUserMedia(vi.fn().mockResolvedValue(stream));
+    stubVideoPlayback();
+    stubCapture();
+    mockedRecognizeFoodImage.mockRejectedValue(
+      new FoodScanRequestError("NO_FOOD", "No food detected", {
+        retryable: false,
+      }),
+    );
+    renderApp("/scan");
+
+    await waitForLiveCamera();
+    await user.click(screen.getByRole("button", { name: /take photo/i }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      /no food detected/i,
+    );
+    expect(
+      screen.queryByRole("heading", { name: /beef noodle soup/i }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /use demo result/i }),
+    ).toBeInTheDocument();
+  });
+
+  it("aborts an in-flight AI request when leaving the scan page", async () => {
+    const user = userEvent.setup();
+    seedOnboardedProfile();
+    const { stream } = createMediaStreamMock();
+    setGetUserMedia(vi.fn().mockResolvedValue(stream));
+    stubVideoPlayback();
+    stubCapture();
+    let recognitionSignal: AbortSignal | undefined;
+    mockedRecognizeFoodImage.mockImplementation((_image, signal) => {
+      recognitionSignal = signal;
+      return new Promise<FoodScanResult>((_resolve, reject) => {
+        signal?.addEventListener("abort", () =>
+          reject(new FoodScanRequestError("CANCELLED", "Cancelled")),
+        );
+      });
+    });
+    const view = renderApp("/scan");
+
+    await waitForLiveCamera();
+    await user.click(screen.getByRole("button", { name: /take photo/i }));
+    expect(await screen.findByText("Analysing your meal…")).toBeInTheDocument();
+
+    view.unmount();
+    expect(recognitionSignal?.aborted).toBe(true);
   });
 
   it("keeps v1.0 Me content and persists the large-text preference", async () => {

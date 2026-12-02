@@ -15,6 +15,7 @@ npm run dev
 npm test
 npm run test:acceptance
 npm run lint
+npm run check:edge
 npm run build
 npm run preview
 ```
@@ -37,13 +38,13 @@ npm run preview
 - F03b shopping checklist, budget summary, sharing hand-off and order demo
 - F04 contextual nudge preview with alternate ideas and dismissal
 - F05 interactive nudge settings and recent-nudge explanation
-- F06 scan result with working portion calculations, log-return flow, and an optional user-initiated local camera preview that can be stopped manually or by backgrounding; denial or unsupported devices fall back to the static illustration
+- F06 camera capture, Supabase-proxied AI recognition, strict JSON validation and dynamic nutrition results; the sheet appears only after recognition, with retry/retake and explicit demo fallback
 - Me settings hub retaining language, targets, preference summary, nudge preview and privacy
 - Installable Web App Manifest and production offline shell
 
 Production builds accept a subpath through `VITE_BASE`. GitHub Pages uses `/HCI-Design-Challenge/`; the manifest, router basename and service-worker scope follow that value.
 
-Profile, preferences and the other domain stores remain local mocks behind their repositories. Recipe search queries a read-only Supabase `recipes` table when `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` are set, and falls back to the bundled mock when the request fails. The publishable key is client-side by design; the table is protected by a select-only RLS policy.
+Profile, preferences and the other domain stores remain local mocks behind their repositories. Recipe search queries a read-only Supabase `recipes` table when `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` are set, and falls back to the bundled mock when the request fails. F06 calls the `food-scans` Edge Function with one compressed JPEG; upstream AI credentials remain in Supabase secrets and the image is not stored. The publishable key is client-side by design.
 
 ## Structure
 
@@ -56,6 +57,7 @@ Profile, preferences and the other domain stores remain local mocks behind their
 - `src/styles`: v1.1 tokens, shared components and page overrides
 - `src/acceptance`: ATDD acceptance tests
 - `src/test`: test environment setup
+- `supabase`: F06 AI proxy, rate-limit migration and deployment instructions
 
 ## ATDD rule
 

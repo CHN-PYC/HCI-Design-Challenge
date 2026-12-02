@@ -32,6 +32,10 @@ interface CameraPreviewController {
   stop: () => void;
 }
 
+interface CameraPreviewOptions {
+  autoStart?: boolean;
+}
+
 const CAMERA_CONSTRAINTS: MediaStreamConstraints = {
   audio: false,
   video: {
@@ -68,13 +72,17 @@ function mapCameraError(error: unknown): {
   }
 }
 
-export function useCameraPreview(): CameraPreviewController {
+export function useCameraPreview({
+  autoStart = false,
+}: CameraPreviewOptions = {}): CameraPreviewController {
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const requestIdRef = useRef(0);
   const startingRef = useRef(false);
   const removeTrackListenerRef = useRef<(() => void) | null>(null);
-  const [status, setStatus] = useState<CameraPreviewStatus>("idle");
+  const [status, setStatus] = useState<CameraPreviewStatus>(
+    autoStart ? "requesting" : "idle",
+  );
   const [error, setError] = useState<CameraPreviewError | null>(null);
 
   const releaseStream = useCallback(() => {
@@ -199,6 +207,14 @@ export function useCameraPreview(): CameraPreviewController {
       startingRef.current = false;
     }
   }, [releaseStream]);
+
+  useEffect(() => {
+    if (!autoStart) return;
+    const timer = window.setTimeout(() => {
+      void start();
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [autoStart, start]);
 
   return { videoRef, status, error, start, stop };
 }

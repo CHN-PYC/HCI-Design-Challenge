@@ -2,7 +2,7 @@
 
 **Language: [中文](atdd.md) | English**
 
-> - Status: Automated acceptance passing; the F07a–F07l recipe-detail and swap flows and the F06 local camera-preview lifecycle are implemented
+> - Status: 56 automated acceptance tests passing; F07a–F07l, the F06 camera lifecycle and the AI-scan frontend contract are implemented
 > - Date: 2026-12-01
 > - Stack: React 19 + Vite 8 + TypeScript 5.9 + Vitest + Testing Library
 
@@ -19,7 +19,7 @@ See the [Figma prototype fidelity audit](../03-design/figma-implementation-audit
 | AC-05 | User checks an F03b item | Feta starts checked; clicking Chicken thighs marks it checked |
 | AC-06 | User enters F04 | Gradient lock screen, notification and suggestion; no tab bar; all four actions available |
 | AC-07 | User enters F05 | Master toggle, snooze, frequency, categories, explanation and feedback |
-| AC-08 | User enters F06 | No permission request by default; a local live preview can be started and stopped on request; hiding or leaving the page stops every track and returning requires an explicit restart; denial or unsupported devices fall back to the static illustration; Mock recognition, portion, macros, Log to Dinner and return Home remain available |
+| AC-08 | User enters F06 | Camera permission is requested automatically; no result sheet exists during capture; the dynamic result appears only after capture and validated AI JSON; denial, no food, timeout, rate limiting and invalid responses never fabricate a result and offer retry, retake and an explicit demo fallback |
 | AC-09 | User enters Me | New setting rows, language, goals, preference summary, nudge preview, privacy and large-text switch |
 | AC-10 | User enables Large text | Root data-text-size=large, persisted, all nine routes accessible |
 | AC-11 | User switches language | English/Chinese changes and survives refresh |
@@ -58,6 +58,7 @@ Acceptance file: [app.acceptance.test.tsx](../../src/acceptance/app.acceptance.t
 
 npm test
 npm run lint
+npm run check:edge
 npm run build
 
 ## 5. ATDD loop
@@ -73,8 +74,9 @@ npm run build
 - Visuals and copy: [2026-11-25 Figma archive](../../design/exports/2026-11-25-nutripal-v2/README.en.md).
 - Icons: F01 uses Figma emoji; F02–F07/F03b use Figma-exported SVGs (public/figma-icons) without self-drawn substitutes.
 - Device chrome: no status bar, signal/battery or phone frame.
-- Backend: local Mock and reserved Repository/API contracts only.
-- Permissions and privacy: F06 requests a local camera preview only after an explicit user action and provides an explicit stop control. Hiding or leaving the page stops every track; it captures no frame, uploads nothing, and stores no video. Location and notification permissions remain unused.
+- Backend: Supabase `recipes` and the `food-scans` Edge Function; all other domains remain local Mock.
+- Permissions and privacy: F06 requests the camera automatically and stops every track when the page is hidden or left. Only the shutter sends one compressed JPEG for a single AI attempt; NutriPal and Supabase store no image. Location and notification permissions remain unused.
+- Live integration: the Supabase function, upstream model and real-device permissions still require post-deploy manual verification.
 - PWA: manifest, theme colours and offline shell; production deployment remains with the project owner.
 
 ## 7. Remaining manual work
