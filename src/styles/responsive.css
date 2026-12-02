@@ -12,6 +12,10 @@
     padding: 28px 32px 36px;
   }
 
+  .home-page {
+    max-width: 760px;
+  }
+
   .tabbar {
     width: min(680px, calc(100% - 40px));
     margin: 0 auto 14px;
@@ -42,47 +46,6 @@
 }
 
 @media (min-width: 900px) {
-  .home-page {
-    display: grid;
-    grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.08fr);
-    align-items: start;
-    gap: 20px 30px;
-  }
-
-  .home-header {
-    grid-column: 1 / -1;
-  }
-
-  .daily-summary {
-    grid-column: 1;
-    grid-row: 2;
-    margin-top: 0;
-  }
-
-  .dish-search {
-    grid-column: 1;
-    grid-row: 3;
-  }
-
-  .section-bar {
-    grid-column: 2;
-    grid-row: 2;
-    margin-top: 0;
-  }
-
-  .featured-card,
-  .recipe-results,
-  .search-feedback,
-  .empty-search {
-    grid-column: 2;
-    grid-row: 3;
-  }
-
-  .mini-grid {
-    grid-column: 2;
-    grid-row: 4;
-  }
-
   .plan-page {
     max-width: 1040px;
   }
