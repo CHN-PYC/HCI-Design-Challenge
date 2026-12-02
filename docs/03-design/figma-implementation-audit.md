@@ -5,7 +5,7 @@
 > - 审计版本：NutriPal v1.2
 > - 审计日期：2026-12-01
 > - 视觉基线：[2026-11-25 Figma 归档](../../design/exports/2026-11-25-nutripal-v2/README.md)，文件 key QHOOV8NcB4Ev499ycoRtZq
-> - 自动化验收：56 条 Vitest/Testing Library 测试
+> - 自动化验收：64 条 Vitest/Testing Library 测试
 
 ## 1. 审计方法
 

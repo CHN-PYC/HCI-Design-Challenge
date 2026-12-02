@@ -5,7 +5,7 @@
 > - Audited release: NutriPal v1.2
 > - Audit date: 2026-12-01
 > - Visual baseline: [2026-11-25 Figma archive](../../design/exports/2026-11-25-nutripal-v2/README.en.md), file key QHOOV8NcB4Ev499ycoRtZq
-> - Automated acceptance: 56 Vitest/Testing Library tests
+> - Automated acceptance: 64 Vitest/Testing Library tests
 
 ## 1. Method
 

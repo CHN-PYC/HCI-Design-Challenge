@@ -50,9 +50,10 @@ vision provider in memory; they are never written to Storage or Postgres.
 npm run check:edge
 ```
 
-The function accepts browser requests from `https://surpasshr.github.io` and local HTTP origins on
-ports 5173/5174 or other Vite fallback ports. `verify_jwt` remains enabled; the browser uses the
-publishable Supabase key rather than the service-role key.
+The function accepts browser requests from `https://surpasshr.github.io`,
+`https://gp.hrfuqiang.top`, and local HTTP origins on any Vite development port. Additional origins
+can be added through the comma-separated `FOOD_SCAN_ALLOWED_ORIGINS` secret. `verify_jwt` remains
+enabled; the browser uses the publishable Supabase key rather than the service-role key.
 
 ## OpenCode Go example
 

@@ -5,17 +5,13 @@ import {
   type FoodScanResult,
   parseModelContent,
 } from "./schema.ts";
+import { isAllowedOrigin } from "./cors.ts";
 
 const MAX_IMAGE_BYTES = 2_000_000;
 const UPSTREAM_TIMEOUT_MS = 25_000;
-const PRODUCTION_ORIGIN = "https://surpasshr.github.io";
 
-function isAllowedOrigin(origin: string | null) {
-  if (!origin) return false;
-  return (
-    origin === PRODUCTION_ORIGIN ||
-    /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)
-  );
+function configuredOrigins() {
+  return Deno.env.get("FOOD_SCAN_ALLOWED_ORIGINS") ?? "";
 }
 
 class ScanHttpError extends Error {
@@ -46,7 +42,7 @@ function corsHeaders(origin: string | null) {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     Vary: "Origin",
   };
-  if (origin && isAllowedOrigin(origin)) {
+  if (origin && isAllowedOrigin(origin, configuredOrigins())) {
     headers["Access-Control-Allow-Origin"] = origin;
   }
   return headers;
@@ -349,7 +345,7 @@ async function callVisionProvider(
 
 Deno.serve(async (request) => {
   const origin = request.headers.get("origin");
-  if (origin && !isAllowedOrigin(origin)) {
+  if (origin && !isAllowedOrigin(origin, configuredOrigins())) {
     return errorResponse(
       403,
       "FORBIDDEN_ORIGIN",

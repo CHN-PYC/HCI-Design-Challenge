@@ -2,7 +2,7 @@
 
 **Language: [中文](atdd.md) | English**
 
-> - Status: 56 automated acceptance tests passing; F07a–F07l, the F06 camera lifecycle and the AI-scan frontend contract are implemented
+> - Status: 64 automated acceptance tests passing; F07a–F07l, the F06 camera lifecycle and the AI-scan frontend contract are implemented
 > - Date: 2026-12-01
 > - Stack: React 19 + Vite 8 + TypeScript 5.9 + Vitest + Testing Library
 

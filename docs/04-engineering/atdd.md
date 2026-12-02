@@ -2,7 +2,7 @@
 
 **语言：[中文](atdd.md) | [English](atdd.en.md)**
 
-> - 状态：56 条自动化验收通过；F07a–F07l、F06 相机生命周期与 AI 识图前端契约已实现
+> - 状态：64 条自动化验收通过；F07a–F07l、F06 相机生命周期与 AI 识图前端契约已实现
 > - 日期：2026-12-01
 > - 技术栈：React 19 + Vite 8 + TypeScript 5.9 + Vitest + Testing Library
 

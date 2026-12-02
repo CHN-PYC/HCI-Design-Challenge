@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-已完成**系统设计 → 模块设计**的技术设计基线，并发布 NutriPal React/Vite/TypeScript 原型。当前包含 8 个核心页面、F07a–l 菜谱详情与替换流、F06 AI 识图、本地 Mock Repository、显示偏好、91 道菜谱的 Supabase 只读搜索（本地 Mock 兜底）和 56 条测试；除食谱与识图外的完整后端、数据库和第三方服务仍待决定。
+已完成**系统设计 → 模块设计**的技术设计基线，并发布 NutriPal React/Vite/TypeScript 原型。当前包含 8 个核心页面、F07a–l 菜谱详情与替换流、F06 AI 识图、本地 Mock Repository、显示偏好、91 道菜谱的 Supabase 只读搜索（本地 Mock 兜底）和 64 条测试；除食谱与识图外的完整后端、数据库和第三方服务仍待决定。
 
 ## 设计顺序
 

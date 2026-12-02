@@ -4,7 +4,7 @@
 
 ## Current status
 
-The **system design → module design** engineering baseline is complete, and the NutriPal React/Vite/TypeScript prototype is released. It includes eight core screens, the F07a–l recipe-detail and swap flow, F06 AI recognition, local Mock Repositories, display preferences, a 91-recipe read-only Supabase search with local fallback, and 56 tests; the complete backend, database and third-party services beyond recipes and scanning remain undecided.
+The **system design → module design** engineering baseline is complete, and the NutriPal React/Vite/TypeScript prototype is released. It includes eight core screens, the F07a–l recipe-detail and swap flow, F06 AI recognition, local Mock Repositories, display preferences, a 91-recipe read-only Supabase search with local fallback, and 64 tests; the complete backend, database and third-party services beyond recipes and scanning remain undecided.
 
 ## Design order
 
