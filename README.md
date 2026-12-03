@@ -99,20 +99,20 @@ npm run build
 
 ## 当前存在的问题
 
-以下问题按影响排序，均可从仓库现状核实；标注「已修正」的条目已在本次提交中处理。
+以下按原编号保留；`☑` 表示已完成或已固化为历史例外，`☐` 表示仍需处理。
 
-| 编号 | 问题 | 证据 | 影响 |
-| --- | --- | --- | --- |
-| Q-01 | 问卷名称已统一 | [版本与改名映射](docs/02-research/questionnaire/source/README.md) | 问卷与原型均使用 NutriPal |
-| Q-02 | 任务级用户证据仍不足 | V3 线下问卷已回收 100 份并归档匿名聚合（`data/processed/questionnaire-v3/`）；认知预测试（R-10）未开始，尚无任务级可用性测试 | 首轮功能已有问卷依据，但缺任务成功率、用时等可用性证据（R-09） |
-| Q-03 | 竞品分析未人工核实 | `competitor-matrix.csv` 无逐条可核实来源；R-06/R-07 仍为「要求已记录」 | 不能作为功能取舍的证据 |
-| Q-04 | 归档命名三套风格并存 | v1/v2 用 `F01-preferences.png`；v3 用 Figma 原生名（含空格与 `·`）；`F07l-no-suitable-swaps.png` 又是第三种；`design/exports/README.md` 建议的 `页面名_状态_YYYY-MM-DD.png` 从未使用 | 引用需 URL 编码，报告与脚本链接易断 |
-| Q-05 | 部分归档未进索引 | `artifacts/`（3 个文件）在 README 与 docs 索引中均无引用；原 `data/public-research-workbooks/`（3 个 xlsx）已按伦理声明移出公开仓库，逐条记录改存不公开的 `data/raw/questionnaire-v3/` | 归档不可发现；个体级原始记录不得再放回公开目录 |
-| Q-06 | 归档校验已补齐 | [评论数据](data/processed/competitor-reviews/README.md)与[菜谱目录](data/processed/recipe-catalog/README.md)可按清单验证；v1 设计归档见 #10 | 可核对来源和完整性 |
-| Q-07 | 双语覆盖不完整 | 18 个 `.en.md` 集中在 `docs/03-design/`、`docs/04-engineering/`、`design/` 与 v1.1 报告；01/02/05/06/07/08 无英文版 | `docs/README.md` 的「均提供中英」只对设计/工程目录成立 |
-| Q-08 | 评估闭环未建立 | `docs/07-evaluation/` 只有占位说明；D-05 走查与 D-13 HCI 映射未开始 | 原型无法进入用户测试，Roadmap 的迭代步骤无法启动 |
-| Q-09 | 无完整后端实现 | 食谱搜索与 F06 AI 代理已接 Supabase；其余数据层仍为 `src/data/*-repository.ts` 本机 Mock，`/api/v1` 仅存在于设计文档 | 食谱和单次识图可跨网络；仍不支持真实账户、跨设备与完整数据合规 |
-| Q-10 | 文档状态与 git 实际不一致（已修正） | 原写 v1.1 报告「dev 分支待 PR」，实际已并入 `main` | 误导后续判断，其余状态描述需按同一标准复核 |
+| 完成 | 编号 | 问题 | 证据 | 影响 |
+| --- | --- | --- | --- | --- |
+| ☑ | Q-01 | 问卷名称已统一 | [版本与改名映射](docs/02-research/questionnaire/source/README.md) | 问卷与原型均使用 NutriPal |
+| ☐ | Q-02 | 任务级用户证据仍不足 | V3 线下问卷已回收 100 份并归档匿名聚合（`data/processed/questionnaire-v3/`）；认知预测试（R-10）未开始，尚无任务级可用性测试 | 首轮功能已有问卷依据，但缺任务成功率、用时等可用性证据（R-09） |
+| ☐ | Q-03 | 竞品分析未人工核实 | `docs/02-research/competitor-analysis/competitor-matrix.csv` 仍是空模板；[PR #13](https://github.com/SurpassHR/HCI-Design-Challenge/pull/13) 已提供五款 App 的双语评论证据，但尚未解决 README 冲突、未合入 | 不能作为功能取舍的证据；R-06/R-07 仍为「要求已记录」 |
+| ☑ | Q-04 | 归档命名三套风格并存（历史例外） | `AGENTS.md` 第 7 节已把 v3 原生文件名列为历史例外；[`design/exports/README.md`](design/exports/README.md) 已废弃 `页面名_状态_YYYY-MM-DD.png` 旧建议 | 已固化，不再作为待修问题或重命名对象 |
+| ☐ | Q-05 | 公开研究数据工作簿回到仓库，且部分归档未进索引 | `data/public-research-workbooks/` 再次跟踪 3 个 xlsx；其中 `report research100.xlsx` 与 `data/raw/questionnaire-v3/report research100.xlsx` 的 SHA-256 相同（`ce60c90cc490de6486c591a81c896a65f8c672d9c8a9e0802f748f212257ac91`），含 100 行个体级问卷（提交时间、角色、文化自述、开放题原文）。另有两份 `artifacts/*.docx` 未登记索引 | 违反伦理声明“原始记录不得提交到公开仓库”和 `AGENTS.md` 第 5 节；个体级记录已进入公开仓库，需要从当前树移除并评估历史清理；相关归档不可发现 |
+| ☑ | Q-06 | 归档校验已补齐 | [评论数据](data/processed/competitor-reviews/README.md)与[菜谱目录](data/processed/recipe-catalog/README.md)可按清单验证；`shasum -a 256 -c` 通过 | 可核对来源和完整性；不覆盖 `data/public-research-workbooks/` |
+| ☐ | Q-07 | 双语覆盖不完整 | 仓库现有 14 个 `.en.md`：`docs/02-research/` 2 份问卷、`docs/03-design/` 5 份、`docs/04-engineering/` 6 份、`docs/08-delivery/` 1 份；`01/05/06/07` 无英文版 | `docs/README.md` 只承诺“设计相关文档”中英；其他目录仍单语，不能按“全部双语”对外描述 |
+| ☐ | Q-08 | 评估闭环未建立 | `docs/07-evaluation/README.md` 已披露 90 条模拟反馈并列出 `test-plan` / `sessions` / `findings` 等后续产物，但这些产物尚未创建；D-13 HCI 原则映射仍为「待开始」，团队走查与目标用户测试未完成 | 无真实用户测试证据；Roadmap M4 仍阻塞 |
+| ☐ | Q-09 | 无完整后端实现 | 食谱搜索与 F06 AI 代理已接 Supabase；其余数据层仍为 `src/data/*-repository.ts` 本机 Mock，`/api/v1` 仅存在于设计文档 | 食谱和单次识图可跨网络；仍不支持真实账户、跨设备与完整数据合规 |
+| ☑ | Q-10 | 文档状态与 git 实际不一致（已修正） | 原写 v1.1 报告「dev 分支待 PR」，实际已并入 `main` | 误导后续判断，其余状态描述需按同一标准复核 |
 
 ## 当前待办与决策门槛
 
