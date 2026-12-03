@@ -53,4 +53,20 @@ shasum -a 256 -c checksums.sha256
 - 内容分别为：选题/QOC 与公共背景；Define 的阶段结论；参考资料与答辩入口。
 - 验证：`python-pptx` 读取页数分别为 9 / 3 / 1；PPTX 均可被 LibreOffice 渲染。
 
-> 本目录收录 22 页主 deck 节选与 Weiyue Zhang 负责页节选，均不是完整 95 页 deck；其余页面由组内其他成员维护。
+## Yicheng Jiang 负责页节选
+
+来源：项目成员 Yicheng Jiang 提供的 `53–61、65–75.pptx`。归档日期为 2026-12-03；原文件名映射与归档说明见[双语归档页](2026-12-03-yicheng-jiang-v1/README.md)。
+
+### 已归档
+
+| 归档日期 | 内容 | 路径 |
+| --- | --- | --- |
+| 2026-12-03 | Yicheng Jiang 负责的 P53–P61、P65–P75（20 页） | [2026-12-03-yicheng-jiang-v1/](2026-12-03-yicheng-jiang-v1/README.md) |
+
+| 对应完整 deck 页码 | 页数 | 归档文件 |
+| --- | ---: | --- |
+| P53–P61、P65–P75 | 20 | [2026-12-03-nutripal-yicheng-jiang-pages-53-61-and-65-75-v1.pptx](2026-12-03-yicheng-jiang-v1/2026-12-03-nutripal-yicheng-jiang-pages-53-61-and-65-75-v1.pptx) |
+
+- 验证：PPTX 结构可读取，共 20 页。
+
+> 本目录收录的均为完整 95 页 deck 的节选，不是完整 deck；其余页面由组内其他成员维护。
