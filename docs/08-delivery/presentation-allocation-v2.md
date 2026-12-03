@@ -2,6 +2,7 @@
 
 > 依据：[95 页大纲 v2](presentation-outline-v2.md) 与仓库 Git 提交记录（2026-11-24 至 2026-12-01，排除 merge commit）。
 > v1 分工按 100 页顺序编写，页码已失效；本版按 PDF 的 95 页顺序重新映射。
+> 页面标题使用 [页面命名表](presentation-page-names-v1.md)；本文件中的 F 编号仅作内部追踪。
 
 ## 1. 分工总表
 
