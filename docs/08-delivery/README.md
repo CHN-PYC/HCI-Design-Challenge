@@ -24,7 +24,7 @@
 - 主 Slide Deck 大纲 v2（按用户提供 95 页 PDF 顺序重排，含证据状态）：[presentation-outline-v2.md](presentation-outline-v2.md)
 - 主 Slide Deck 页面命名（Food Profile、Today、Week Plan 等）：[presentation-page-names-v1.md](presentation-page-names-v1.md)
 - 主 Slide Deck 分工 v2（按 95 页页码与 Git 提交记录划分）：[presentation-allocation-v2.md](presentation-allocation-v2.md)
-- 内容草稿 PPT 为本地工作文件，不进入仓库归档；内容大纲见上列组内 Markdown 文件。
+- 内容草稿 PPT 的早期版本为本地工作文件；当前归档节选见下方“已归档演示稿”。
 - 旧版：大纲 v1（100 页）、分工 v1（页码已失效）保留作对照：[presentation-outline-v1.md](presentation-outline-v1.md) · [presentation-allocation-v1.md](presentation-allocation-v1.md)
 - v1.1 版本变更报告（对比 v1.0，dev 分支待 PR）：[中文](v1.1-change-report.md) · [English](v1.1-change-report.en.md)
 - 考核要求整理与自查清单：`assessment-brief.md`
@@ -32,6 +32,11 @@
 - 选题比较：`../01-project-definition/topic-selection-and-qoc.md`
 - 会议记录：`../06-meetings/`
 - 源文档截图：`../00-source/images/`
+
+## 已归档演示稿
+
+- 2026-12-03 NutriPal 主 Deck 节选（22 页，P1–P3、P62–P64、P76–P87、P89、P91、P92、P94）：[归档说明](presentation/README.md) · [PPTX](presentation/2026-12-03-nutripal-deck-section-v1.pptx)
+- 2026-12-03 Weiyue Zhang 负责页节选（P4–P12、P37–P39、P95，共 13 页）：[归档说明](presentation/README.md)
 
 ## NutriPal 最终海报
 
